@@ -2,11 +2,6 @@
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/icon.svg",
-  "/images/chinguetti-manuscripts.webp",
-  "/images/crispr-therapy.webp",
-  "/images/fast-radio-bursts.webp",
-  "/images/genome-sequencing.webp",
-  "/images/great-green-wall.webp",
   "/images/illustrations/art-aqua.svg",
   "/images/illustrations/art-breathing-concrete.svg",
   "/images/illustrations/art-chinguetti.svg",
@@ -51,14 +46,5 @@
   "/images/illustrations/room-04.svg",
   "/images/illustrations/room-05.svg",
   "/images/illustrations/room-06.svg",
-  "/images/illustrations/room-mr.svg",
-  "/images/jwst.webp",
-  "/images/mrna-vaccine.webp",
-  "/images/plastic-eating-bacteria.webp",
-  "/images/reusable-rocket.webp",
-  "/images/smart-recycling.webp",
-  "/images/smartphone.webp",
-  "/images/solar-cooker.webp",
-  "/images/solar-micro-irrigation.webp",
-  "/images/solar-rise.webp"
+  "/images/illustrations/room-mr.svg"
 ]

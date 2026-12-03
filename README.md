@@ -115,7 +115,3 @@ docs/
 ## UX/UI
 
 Personas, empathy map, user journey, problem statement, Nielsen heuristics, UX laws, colour 60·30·10, measured contrast, design tokens, logo exports (`public/brand/`) and the night checklist: see [`docs/UX-UI.md`](docs/UX-UI.md).
-
-## Photo credits
-
-The 14 photos of real achievements come from Wikimedia Commons under free licences (public domain, CC0, CC BY, CC BY-SA). Credits appear on each exhibit page, on `/about#credits` and in [`docs/CREDITS.md`](docs/CREDITS.md). Imagined exhibits keep original illustrations on purpose: no fake photos of the future.

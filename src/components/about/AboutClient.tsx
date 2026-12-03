@@ -7,7 +7,6 @@ import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/layout/Container";
 import { ClassificationBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { PHOTO_CREDITS } from "@/data/photo-credits";
 
 export function AboutClient() {
   const { locale } = useMuseum();
@@ -116,31 +115,6 @@ export function AboutClient() {
               {locale === "fr" ? "EXPLORER LES SALLES" : "EXPLORE ROOMS"}
             </Button>
           </div>
-
-          <section id="credits" aria-labelledby="credits-title" className="mt-16 scroll-mt-24 border-t border-[#D9D2C0] pt-10">
-            <h2 id="credits-title" className="font-heading text-[24px] font-semibold text-[#101827]">
-              {locale === "fr" ? "Crédits photo" : "Photo credits"}
-            </h2>
-            <p className="mt-2 max-w-3xl text-[15px] leading-[1.6] text-[#44505F]">
-              {locale === "fr"
-                ? "Les photos des réussites réelles viennent de Wikimedia Commons, sous licence libre. Les objets imaginés (2027–2046) sont illustrés par des dessins originaux."
-                : "Photos of real achievements come from Wikimedia Commons under free licences. Imagined exhibits (2027–2046) use original illustrations."}
-            </p>
-            <ul className="mt-6 grid gap-x-8 gap-y-2 text-[14px] text-[#44505F] sm:grid-cols-2">
-              {Object.entries(PHOTO_CREDITS).map(([src, c]) => (
-                <li key={src}>
-                  <a
-                    href={c.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-[#101827] hover:underline"
-                  >
-                    {c.alt[locale]} — {c.author} · {c.license}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
         </Container>
       </main>
 
