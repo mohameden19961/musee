@@ -85,6 +85,7 @@ export function ArtifactDetailsClient({ artifact }: { artifact: Artifact }) {
                   <ImagePlaceholder
                     imageId={artifact.imageId}
                     className="h-[320px] sm:h-[460px] lg:h-[680px] w-full"
+                    showCredit
                   />
                   <div className="absolute left-5 top-5 z-10">
                     <ClassificationBadge type={artifact.type} withTooltip />

@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { getImageAsset, resolveImageSrc } from "@/lib/image-assets";
 import { useMuseum } from "@/components/providers/MuseumProvider";
+import { PHOTO_CREDITS } from "@/data/photo-credits";
 import { cn } from "@/lib/utils";
 
 type ImagePlaceholderProps = {
@@ -18,6 +19,8 @@ type ImagePlaceholderProps = {
   textScrim?: boolean;
   /** Picture of an un-revived future memory: it loses colour over time (see lib/memories). */
   fading?: boolean;
+  /** Show the photographer and licence (required by CC BY / CC BY-SA) on large views. */
+  showCredit?: boolean;
 };
 
 /**
@@ -35,10 +38,12 @@ export function ImagePlaceholder({
   sizes = "100vw",
   textScrim = false,
   fading = false,
+  showCredit = false,
 }: ImagePlaceholderProps) {
   const { locale } = useMuseum();
   const asset = getImageAsset(imageId);
-  const { src } = resolveImageSrc(asset);
+  const { src, isPhoto } = resolveImageSrc(asset);
+  const credit = isPhoto ? PHOTO_CREDITS[src] : undefined;
 
   return (
     <div
@@ -53,7 +58,7 @@ export function ImagePlaceholder({
     >
       <Image
         src={src}
-        alt={asset.alt[locale]}
+        alt={credit ? credit.alt[locale] : asset.alt[locale]}
         fill
         sizes={sizes}
         preload={preload}
@@ -74,6 +79,21 @@ export function ImagePlaceholder({
       )}
 
       {children}
+
+      {showCredit && credit && (
+        <p className="absolute bottom-2 right-2 z-10 max-w-[80%] truncate rounded-[2px] bg-[#101827]/80 px-2 py-1 text-[12px] text-[#DDE3EA]">
+          {locale === "fr" ? "Photo" : "Photo"} :{" "}
+          <a
+            href={credit.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:text-[#D9B66F]"
+          >
+            {credit.author}
+          </a>{" "}
+          · {credit.license}
+        </p>
+      )}
     </div>
   );
 }
