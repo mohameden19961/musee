@@ -35,7 +35,7 @@ export function ExhibitionCard({
           <div className="flex items-start justify-between gap-3">
             <span
               className={cn(
-                "text-[11px] font-bold uppercase tracking-[0.18em]",
+                "text-[12px] font-bold uppercase tracking-[0.18em]",
                 isCyan ? "text-[#8EDCE8]" : "text-[#D9B66F]"
               )}
             >
@@ -57,7 +57,7 @@ export function ExhibitionCard({
             </p>
             <span
               className={cn(
-                "mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold transition-transform duration-200 group-hover:translate-x-1",
+                "mt-3 inline-flex items-center gap-2 text-[13px] font-semibold transition-transform duration-200 group-hover:translate-x-1",
                 isCyan ? "text-[#8EDCE8]" : "text-[#D9B66F]"
               )}
             >

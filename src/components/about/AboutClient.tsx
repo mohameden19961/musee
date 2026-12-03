@@ -68,7 +68,7 @@ export function AboutClient() {
 
       <main className="flex-1 pb-20 pt-10 lg:pt-16">
         <Container>
-          <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#8A6A1F]">
+          <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#7A5C17]">
             {locale === "fr" ? "À PROPOS" : "ABOUT"}
           </p>
           <h1 className="mt-3 font-heading text-[36px] font-semibold leading-[1.08] tracking-[-0.02em] text-[#101827] sm:text-[52px] lg:text-[64px]">

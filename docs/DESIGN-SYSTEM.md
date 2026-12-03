@@ -13,7 +13,7 @@ Extracted from `files/00-fondations.svg` and `files/11-composants-ui.svg` (and v
 | Slate Border | `#4A5A72` / `#3A465A` | Subtle dark-mode dividers and borders |
 | Muted Slate | `#8791A0` / `#B8C0CC` / `#DDE3EA` | Secondary labels, captions, soft body copy on dark |
 | Museum Gold | `#D9B66F` | Primary CTA, historical badge, active nav indicator, accents |
-| Gold on Ivory | `#8A6A1F` | High-contrast gold text/links on Warm Ivory (`>= 4.5:1` WCAG AA) |
+| Gold on Ivory | `#7A5C17` | High-contrast gold text/links on Warm Ivory (5.5:1 on ivory — WCAG AA) |
 | Future Cyan | `#8EDCE8` | Imagined future (`✦ FUTUR IMAGINÉ`), focus rings (`3px`), tech/climate accents |
 | Warm Ivory | `#F3F0E8` | Editorial light sections, About page, Ephemeral badge background |
 | Ivory Border | `#D9D2C0` | Card borders on Warm Ivory |

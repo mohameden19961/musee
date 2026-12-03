@@ -14,7 +14,7 @@ export function Breadcrumbs({
   tone?: "dark" | "light";
 }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-[13px]">
+    <nav aria-label="Fil d’Ariane / Breadcrumb" className="text-[14px]">
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
@@ -23,7 +23,7 @@ export function Breadcrumbs({
               {idx > 0 && (
                 <span
                   aria-hidden="true"
-                  className={tone === "dark" ? "text-[#8791A0]" : "text-[#44505F]"}
+                  className={tone === "dark" ? "text-[#B8C0CC]" : "text-[#44505F]"}
                 >
                   /
                 </span>
@@ -33,8 +33,8 @@ export function Breadcrumbs({
                   href={item.href}
                   className={
                     tone === "dark"
-                      ? "text-[#DDE3EA] hover:text-[#D9B66F] transition-colors"
-                      : "text-[#44505F] hover:text-[#101827] transition-colors"
+                      ? "inline-flex min-h-[44px] items-center text-[#DDE3EA] underline-offset-4 hover:text-[#D9B66F] hover:underline transition-colors"
+                      : "inline-flex min-h-[44px] items-center text-[#44505F] underline-offset-4 hover:text-[#101827] hover:underline transition-colors"
                   }
                 >
                   {item.label}

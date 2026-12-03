@@ -310,7 +310,7 @@ export function AtelierClient() {
                       <li key={p.id}>
                         <article className="flex h-full flex-col rounded-[4px] border border-dashed border-[#8EDCE8]/60 bg-[#0A101B] p-5">
                           <div className="flex items-start justify-between gap-3">
-                            <span className="inline-flex items-center gap-1 rounded-full border border-dashed border-[#8EDCE8] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-[#8EDCE8]">
+                            <span className="inline-flex items-center gap-1 rounded-full border border-dashed border-[#8EDCE8] px-3 py-1 text-[12px] font-bold uppercase tracking-[0.08em] text-[#8EDCE8]">
                               ✦ {fr ? "Proposition de visiteur" : "Visitor proposal"}
                             </span>
                             <button

@@ -34,8 +34,8 @@ const variantStyles: Record<ButtonVariant, string> = {
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  md: "min-h-[44px] px-6 py-2.5 text-[13px]",
-  lg: "min-h-[52px] px-7 py-3.5 text-[14px]",
+  md: "min-h-[44px] px-6 py-3 text-[13px]",
+  lg: "min-h-[52px] px-7 py-4 text-[14px]",
 };
 
 export function Button(props: ButtonAsButton | ButtonAsLink) {

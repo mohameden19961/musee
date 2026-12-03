@@ -29,7 +29,7 @@ export function OriginBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 text-[13px] font-semibold",
+        "inline-flex items-center gap-2 text-[13px] font-semibold",
         surface === "dark" ? "text-[#DDE3EA]" : "text-[#44505F]",
         className
       )}

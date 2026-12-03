@@ -70,7 +70,7 @@ export function ExhibitionsOverviewClient() {
                     <h3 className="font-heading text-[21px] font-semibold text-white group-hover:text-[#D9B66F] transition-colors">
                       {expo.title[locale]}
                     </h3>
-                    <p className="mt-1.5 text-[14px] text-[#B8C0CC]">
+                    <p className="mt-2 text-[14px] text-[#B8C0CC]">
                       {expo.subtitle[locale]}
                     </p>
                   </div>
@@ -94,7 +94,7 @@ export function ExhibitionsOverviewClient() {
               </h2>
               <ExhibitionModeBadge mode="ephemeral" />
             </div>
-            <p className="mt-2.5 text-[16px] text-[#44505F]">
+            <p className="mt-3 text-[16px] text-[#44505F]">
               {locale === "fr"
                 ? "Chaque exposition a une durée limitée : revenez la voir avant la fin."
                 : "Each seasonal exhibition runs for a limited edition — explore them while open."}
@@ -105,7 +105,7 @@ export function ExhibitionsOverviewClient() {
                 <Link
                   key={expo.id}
                   href={expo.href}
-                  className="group block overflow-hidden rounded-[4px] border border-[#D9D2C0] bg-white transition-transform duration-300 hover:-translate-y-1 hover:border-[#8A6A1F]"
+                  className="group block overflow-hidden rounded-[4px] border border-[#D9D2C0] bg-white transition-transform duration-300 hover:-translate-y-1 hover:border-[#7A5C17]"
                 >
                   <div className="relative">
                     <ImagePlaceholder
@@ -117,13 +117,13 @@ export function ExhibitionsOverviewClient() {
                     </div>
                   </div>
                   <div className="p-5">
-                    <h3 className="font-heading text-[21px] font-semibold text-[#101827] group-hover:text-[#8A6A1F] transition-colors">
+                    <h3 className="font-heading text-[21px] font-semibold text-[#101827] group-hover:text-[#7A5C17] transition-colors">
                       {expo.title[locale]}
                     </h3>
-                    <p className="mt-1.5 text-[14px] text-[#44505F]">
+                    <p className="mt-2 text-[14px] text-[#44505F]">
                       {expo.subtitle[locale]}
                     </p>
-                    <p className="mt-3 text-[13px] font-bold text-[#8A6A1F]">
+                    <p className="mt-3 text-[13px] font-bold text-[#7A5C17]">
                       {expo.edition[locale]}
                     </p>
                   </div>

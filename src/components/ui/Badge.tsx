@@ -22,7 +22,7 @@ export function ClassificationBadge({
     return (
       <span
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full bg-[#D9B66F] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.075em] text-[#101827] shadow-sm",
+          "inline-flex items-center gap-2 rounded-full bg-[#D9B66F] px-4 py-1 text-[12px] font-bold uppercase tracking-[0.075em] text-[#101827] shadow-sm",
           className
         )}
       >
@@ -41,7 +41,7 @@ export function ClassificationBadge({
     <span className={cn("group relative inline-flex items-center", className)}>
       <span
         title={withTooltip ? tooltipText : undefined}
-        className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-dashed border-[#8EDCE8] bg-[#101827] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.075em] text-[#8EDCE8] shadow-sm"
+        className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-dashed border-[#8EDCE8] bg-[#101827] px-4 py-1 text-[12px] font-bold uppercase tracking-[0.075em] text-[#8EDCE8] shadow-sm"
       >
         <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
         <span>{CLASSIFICATION_LABELS.fictional[locale].replace("✦ ", "")}</span>
@@ -76,7 +76,7 @@ export function ExhibitionModeBadge({
     return (
       <span
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#D9B66F] bg-[#27364B] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.075em] text-[#D9B66F]",
+          "inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#D9B66F] bg-[#27364B] px-4 py-1 text-[12px] font-bold uppercase tracking-[0.075em] text-[#D9B66F]",
           className
         )}
       >
@@ -88,7 +88,7 @@ export function ExhibitionModeBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full bg-[#F3F0E8] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.075em] text-[#101827]",
+        "inline-flex items-center gap-2 rounded-full bg-[#F3F0E8] px-4 py-1 text-[12px] font-bold uppercase tracking-[0.075em] text-[#101827]",
         className
       )}
     >

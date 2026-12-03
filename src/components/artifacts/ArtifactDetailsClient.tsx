@@ -126,7 +126,7 @@ export function ArtifactDetailsClient({ artifact }: { artifact: Artifact }) {
                     role="status"
                     className="mt-5 flex items-start gap-2 rounded-[4px] border border-[#8EDCE8]/50 bg-[#8EDCE8]/10 p-3 text-[14px] text-[#8EDCE8]"
                   >
-                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <Sparkles className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>
                       {locale === "fr"
                         ? `Souvenir du futur ravivé ! Vous en avez sauvé ${revivedCount} sur ${FUTURE_MEMORY_SLUGS.length} avant qu’ils ne s’effacent.`
@@ -141,26 +141,26 @@ export function ArtifactDetailsClient({ artifact }: { artifact: Artifact }) {
                 {/* Metadata Grid: Year / Category / Type */}
                 <div className="mt-8 grid grid-cols-2 gap-4 border-b border-[#4A5A72] pb-6 sm:grid-cols-4">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
+                    <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
                       {locale === "fr" ? "ANNÉE" : "YEAR"}
                     </p>
-                    <p className="mt-1.5 text-[16px] font-semibold text-white">
+                    <p className="mt-2 text-[16px] font-semibold text-white">
                       {yearLabel}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
+                    <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
                       {locale === "fr" ? "CATÉGORIE" : "CATEGORY"}
                     </p>
-                    <p className="mt-1.5 text-[16px] font-semibold text-white">
+                    <p className="mt-2 text-[16px] font-semibold text-white">
                       {artifact.categoryLabel[locale]}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
+                    <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
                       {locale === "fr" ? "TYPE" : "TYPE"}
                     </p>
-                    <p className="mt-1.5 text-[16px] font-semibold text-white">
+                    <p className="mt-2 text-[16px] font-semibold text-white">
                       {isFictional
                         ? locale === "fr"
                           ? "Futur imaginé"
@@ -171,10 +171,10 @@ export function ArtifactDetailsClient({ artifact }: { artifact: Artifact }) {
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
+                    <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
                       {locale === "fr" ? "ORIGINE" : "ORIGIN"}
                     </p>
-                    <p className="mt-1.5" title={origin.description[locale]}>
+                    <p className="mt-2" title={origin.description[locale]}>
                       <OriginBadge
                         origin={artifact.origin}
                         className="text-[16px] font-semibold text-white"
@@ -229,7 +229,7 @@ export function ArtifactDetailsClient({ artifact }: { artifact: Artifact }) {
                 {/* Explicit Fictional or Historical Verification Box */}
                 {isFictional ? (
                   <div className="mt-8 flex items-start gap-3 rounded-[4px] border border-dashed border-[#8EDCE8] bg-[#0A101B] p-4 text-[14px] font-semibold text-[#8EDCE8]">
-                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <Sparkles className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
                     <p>
                       {locale === "fr"
                         ? "Cet objet est une invention imaginée (2027–2046), pas un fait historique."
@@ -238,7 +238,7 @@ export function ArtifactDetailsClient({ artifact }: { artifact: Artifact }) {
                   </div>
                 ) : (
                   <div className="mt-8 flex items-start gap-3 rounded-[4px] border border-[#D9B66F]/50 bg-[#0A101B] p-4 text-[14px] font-medium text-[#D9B66F]">
-                    <Landmark className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <Landmark className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
                     <p>
                       {locale === "fr"
                         ? "Réalisation historique documentée de la période 2006–2026."
@@ -291,11 +291,11 @@ export function ArtifactDetailsClient({ artifact }: { artifact: Artifact }) {
                         sizes="(min-width: 1024px) 33vw, 100vw"
                         className="h-[200px] w-full transition-transform duration-300 group-hover:scale-[1.02]"
                       />
-                      <div className="absolute left-3.5 top-3.5 z-10">
+                      <div className="absolute left-4 top-4 z-10">
                         <ClassificationBadge type={rel.type} />
                       </div>
                     </div>
-                    <p className="mt-3 text-[16px] font-semibold text-[#101827] group-hover:text-[#8A6A1F] transition-colors">
+                    <p className="mt-3 text-[16px] font-semibold text-[#101827] group-hover:text-[#7A5C17] transition-colors">
                       {rel.name[locale]} ·{" "}
                       {rel.yearDisplay ? rel.yearDisplay[locale] : rel.year}
                     </p>

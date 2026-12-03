@@ -116,7 +116,7 @@ export function ExhibitionDetailClient({
                 className={
                   isSpecialDark
                     ? "text-[12px] font-bold uppercase tracking-[0.2em] text-[#D9B66F]"
-                    : "text-[12px] font-bold uppercase tracking-[0.2em] text-[#8A6A1F]"
+                    : "text-[12px] font-bold uppercase tracking-[0.2em] text-[#7A5C17]"
                 }
               >
                 INTRODUCTION
@@ -137,7 +137,7 @@ export function ExhibitionDetailClient({
                 className={
                   isSpecialDark
                     ? "text-[12px] font-bold uppercase tracking-[0.2em] text-[#D9B66F]"
-                    : "text-[12px] font-bold uppercase tracking-[0.2em] text-[#8A6A1F]"
+                    : "text-[12px] font-bold uppercase tracking-[0.2em] text-[#7A5C17]"
                 }
               >
                 {locale === "fr"
@@ -190,7 +190,7 @@ export function ExhibitionDetailClient({
                       : "group flex min-h-[128px] flex-col justify-between rounded-[4px] bg-[#27364B] p-4 text-white transition-colors hover:bg-[#1e2a3b]"
                   }
                 >
-                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#D9B66F]">
+                  <span className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#D9B66F]">
                     {artifact.yearDisplay
                       ? artifact.yearDisplay[locale]
                       : artifact.year}{" "}

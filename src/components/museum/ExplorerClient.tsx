@@ -106,6 +106,9 @@ export function ExplorerClient() {
     setOriginFilter("all");
   };
 
+  const filtersActive =
+    query !== "" || categoryFilter !== "all" || typeFilter !== "all" || originFilter !== "all";
+
   const hasResults =
     filteredExhibitions.length > 0 || matchingArtifacts.length > 0;
 
@@ -154,7 +157,7 @@ export function ExplorerClient() {
                 aria-label={
                   locale === "fr" ? "Filtres par domaine" : "Category filters"
                 }
-                className="flex flex-wrap items-center gap-2.5"
+                className="flex flex-wrap items-center gap-3"
               >
                 <button
                   type="button"
@@ -194,7 +197,7 @@ export function ExplorerClient() {
 
             {/* Type d'exposition filter row */}
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
+              <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
                 {locale === "fr" ? "TYPE D’EXPOSITION" : "EXHIBITION TYPE"}
               </span>
               {(
@@ -231,7 +234,7 @@ export function ExplorerClient() {
               aria-label={locale === "fr" ? "Filtrer par origine" : "Filter by origin"}
               className="flex flex-wrap items-center gap-3"
             >
-              <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
+              <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
                 {locale === "fr" ? "QUI L’A RENDU POSSIBLE ?" : "WHO MADE IT HAPPEN?"}
               </span>
               <button
@@ -258,7 +261,7 @@ export function ExplorerClient() {
                     aria-pressed={active}
                     title={o.description[locale]}
                     className={cn(
-                      "inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-[13px] transition-colors cursor-pointer sm:min-h-[38px]",
+                      "inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-[13px] transition-colors cursor-pointer sm:min-h-[38px]",
                       active
                         ? "bg-[#8EDCE8] font-bold text-[#101827]"
                         : "border border-[#8791A0] text-white hover:border-[#8EDCE8]"
@@ -274,6 +277,24 @@ export function ExplorerClient() {
               <p className="text-[14px] text-[#DDE3EA]" aria-live="polite">
                 {ORIGINS.find((o) => o.slug === originFilter)?.description[locale]}
               </p>
+            )}
+          </div>
+
+          {/* System status (Nielsen #1): live result count + one-click reset */}
+          <div className="mt-8 flex min-h-[44px] flex-wrap items-center justify-between gap-4 border-b border-[#27364B] pb-4">
+            <p role="status" className="text-[14px] font-semibold text-[#DDE3EA]">
+              {locale === "fr"
+                ? `${filteredExhibitions.length} salle${filteredExhibitions.length > 1 ? "s" : ""}${filtersActive ? ` · ${matchingArtifacts.length} objet${matchingArtifacts.length > 1 ? "s" : ""}` : ""}`
+                : `${filteredExhibitions.length} room${filteredExhibitions.length === 1 ? "" : "s"}${filtersActive ? ` · ${matchingArtifacts.length} exhibit${matchingArtifacts.length === 1 ? "" : "s"}` : ""}`}
+            </p>
+            {filtersActive && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex min-h-[44px] cursor-pointer items-center px-2 text-[14px] font-semibold text-[#D9B66F] underline-offset-4 hover:underline"
+              >
+                {locale === "fr" ? "Effacer les filtres" : "Clear filters"}
+              </button>
             )}
           </div>
 
@@ -326,7 +347,7 @@ export function ExplorerClient() {
                     {typeFilter === "unusual" && (
                       <Link
                         href="/unusual"
-                        className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#D9B66F] hover:underline"
+                        className="inline-flex items-center gap-2 text-[14px] font-bold text-[#D9B66F] hover:underline"
                       >
                         <span>
                           {locale === "fr" ? "Page dédiée" : "Dedicated view"}
@@ -356,7 +377,7 @@ export function ExplorerClient() {
               className="flex min-h-[44px] items-center justify-between rounded-[4px] border border-[#4A3320] bg-[#27364B]/40 p-5 transition-colors hover:border-[#D9B66F]"
             >
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
+                <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
                   {locale === "fr" ? "SALLE SPÉCIALE" : "SPECIAL ROOM"}
                 </p>
                 <p className="mt-1 font-heading text-[18px] font-semibold text-white">
@@ -373,7 +394,7 @@ export function ExplorerClient() {
               className="flex min-h-[44px] items-center justify-between rounded-[4px] border border-[#27364B] bg-[#27364B]/40 p-5 transition-colors hover:border-[#D9B66F]"
             >
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8EDCE8]">
+                <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#8EDCE8]">
                   {locale === "fr" ? "COLLECTION INSOLITE" : "UNUSUAL COLLECTION"}
                 </p>
                 <p className="mt-1 font-heading text-[18px] font-semibold text-white">
@@ -390,7 +411,7 @@ export function ExplorerClient() {
               className="flex min-h-[44px] items-center justify-between rounded-[4px] border border-[#27364B] bg-[#27364B]/40 p-5 transition-colors hover:border-[#D9B66F]"
             >
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
+                <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
                   {locale === "fr" ? "INTERACTIF" : "INTERACTIVE"}
                 </p>
                 <p className="mt-1 font-heading text-[18px] font-semibold text-white">

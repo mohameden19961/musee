@@ -110,15 +110,15 @@ export function MuseumGuide() {
 
           {turns.map((turn) => (
             <div key={turn.id} className="space-y-2">
-              <p className="ml-auto w-fit max-w-[85%] rounded-[12px] rounded-br-[2px] bg-[#27364B] px-3.5 py-2 text-[14px]">
+              <p className="ml-auto w-fit max-w-[85%] rounded-[12px] rounded-br-[2px] bg-[#27364B] px-4 py-2 text-[14px]">
                 <span className="sr-only">{fr ? "Vous : " : "You: "}</span>
                 {turn.question}
               </p>
-              <div className="max-w-[92%] rounded-[12px] rounded-bl-[2px] border border-[#8EDCE8]/40 bg-[#0A101B] px-3.5 py-3 text-[14px] leading-[1.6]">
+              <div className="max-w-[92%] rounded-[12px] rounded-bl-[2px] border border-[#8EDCE8]/40 bg-[#0A101B] px-4 py-3 text-[14px] leading-[1.6]">
                 <span className="sr-only">{fr ? "Guide : " : "Guide: "}</span>
                 <p>{turn.answer.text}</p>
                 {(turn.answer.artifacts.length > 0 || turn.answer.links.length > 0) && (
-                  <ul className="mt-3 space-y-1.5">
+                  <ul className="mt-3 space-y-2">
                     {turn.answer.artifacts.map((a) => (
                       <li key={a.slug}>
                         <Link
@@ -146,7 +146,7 @@ export function MuseumGuide() {
                         <Link
                           href={l.href}
                           onClick={() => dialogRef.current?.close()}
-                          className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-[#D9B66F] underline-offset-4 hover:underline"
+                          className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#D9B66F] underline-offset-4 hover:underline"
                         >
                           {l.label}
                           <ArrowRight className="h-4 w-4" aria-hidden="true" />

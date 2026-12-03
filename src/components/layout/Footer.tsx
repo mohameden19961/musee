@@ -52,7 +52,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 border-t border-[#27364B]/60 pt-6 text-[12px] text-[#8791A0]">
+        <div className="mt-10 border-t border-[#27364B]/60 pt-6 text-[12px] text-[#B8C0CC]">
           © 2026 HUMANITY 2046 — La Nuit de l’Info 2026 (20e édition)
         </div>
       </Container>

@@ -111,3 +111,7 @@ docs/
 13. **Works offline (PWA)** — installable app (`src/app/manifest.ts`), service worker (`public/sw.js`) that precaches key pages, every illustration and icon (`public/precache.json`), keeps visited rooms available offline and falls back to `public/offline.html`. Registered in production only.
 14. **Themed 404** (“Ce souvenir s’est effacé”) and narration in the guided tour.
 15. **WCAG 2.2 AA Accessibility** — Semantic landmarks, visible `#8EDCE8` focus rings, 44px+ touch targets, icon+text classification badges, and `prefers-reduced-motion` support.
+
+## UX/UI
+
+Personas, empathy map, user journey, problem statement, Nielsen heuristics, UX laws, colour 60·30·10, measured contrast, design tokens, logo exports (`public/brand/`) and the night checklist: see [`docs/UX-UI.md`](docs/UX-UI.md).

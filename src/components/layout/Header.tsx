@@ -149,10 +149,10 @@ export function Header({ tone = "dark", transparent = false }: HeaderProps) {
                   "relative inline-flex min-h-[44px] items-center text-[15px] transition-colors",
                   active
                     ? isLightSurface
-                      ? "font-semibold text-[#8A6A1F]"
+                      ? "font-semibold text-[#7A5C17]"
                       : "font-semibold text-[#D9B66F]"
                     : isLightSurface
-                    ? "text-[#101827] hover:text-[#8A6A1F]"
+                    ? "text-[#101827] hover:text-[#7A5C17]"
                     : "text-white hover:text-[#D9B66F]"
                 )}
               >
@@ -160,7 +160,7 @@ export function Header({ tone = "dark", transparent = false }: HeaderProps) {
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-1.5 left-0 right-0 h-[2px] bg-[#D9B66F]"
+                    className="absolute bottom-2 left-0 right-0 h-[2px] bg-[#D9B66F]"
                   />
                 )}
               </Link>
@@ -180,7 +180,7 @@ export function Header({ tone = "dark", transparent = false }: HeaderProps) {
               aria-haspopup="listbox"
               aria-label={locale === "fr" ? "Choisir la langue" : "Select language"}
               className={cn(
-                "inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 text-[14px] font-medium transition-colors cursor-pointer",
+                "inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 text-[14px] font-medium transition-colors cursor-pointer",
                 isLightSurface
                   ? "border-[#101827]/30 text-[#101827] hover:border-[#101827]"
                   : "border-white/35 text-white hover:border-[#D9B66F]"
@@ -234,12 +234,6 @@ export function Header({ tone = "dark", transparent = false }: HeaderProps) {
             )}
           </div>
 
-          <Link
-            href="/explorer"
-            className="hidden min-h-[44px] min-w-[140px] items-center justify-center rounded-[2px] bg-[#D9B66F] xl:inline-flex px-6 text-[13px] font-bold uppercase tracking-[0.11em] text-[#101827] transition-colors hover:bg-[#e3c68a]"
-          >
-            {locale === "fr" ? "ENTRER" : "ENTER"}
-          </Link>
         </div>
 
         {/* Tablet & Mobile hamburger + compact language toggle (< 1024px) */}
@@ -286,27 +280,38 @@ export function Header({ tone = "dark", transparent = false }: HeaderProps) {
           <div className="mb-4">
             <MemoryGauge />
           </div>
-          <nav
-            aria-label={locale === "fr" ? "Menu mobile" : "Mobile menu"}
-            className="flex flex-col gap-1"
-          >
-            {[...navItems, ...extraDrawerLinks].map((item) => {
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "flex min-h-[44px] items-center rounded-[4px] px-3 text-[16px] transition-colors",
-                    active
-                      ? "bg-[#27364B] font-semibold text-[#D9B66F]"
-                      : "text-[#DDE3EA] hover:bg-[#27364B]/50 hover:text-white"
-                  )}
-                >
-                  {item.label[locale]}
-                </Link>
-              );
-            })}
+          <nav aria-label={locale === "fr" ? "Menu mobile" : "Mobile menu"}>
+            {[
+              { title: { fr: "Visiter", en: "Visit" }, items: navItems },
+              { title: { fr: "Participer & jouer", en: "Take part & play" }, items: extraDrawerLinks },
+            ].map((group) => (
+              <div key={group.title.fr} className="mb-4 last:mb-0">
+                <p className="px-3 pb-2 text-[12px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
+                  {group.title[locale]}
+                </p>
+                <ul className="flex flex-col gap-1">
+                  {group.items.map((item) => {
+                    const active = pathname === item.href;
+                    return (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          aria-current={active ? "page" : undefined}
+                          className={cn(
+                            "flex min-h-[48px] items-center rounded-[4px] px-3 text-[16px] transition-colors",
+                            active
+                              ? "bg-[#27364B] font-semibold text-[#D9B66F]"
+                              : "text-[#DDE3EA] hover:bg-[#27364B]/50 hover:text-white"
+                          )}
+                        >
+                          {item.label[locale]}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
           </nav>
         </div>
       )}

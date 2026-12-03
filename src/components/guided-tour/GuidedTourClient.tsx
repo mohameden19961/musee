@@ -59,7 +59,7 @@ export function GuidedTourClient() {
           <h1 className="mt-3 font-heading text-[34px] font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-[48px] lg:text-[56px]">
             {locale === "fr" ? "Parcours recommandé" : "Recommended itinerary"}
           </h1>
-          <p className="mt-2.5 text-[15px] text-[#B8C0CC] sm:text-[16px]">
+          <p className="mt-3 text-[15px] text-[#B8C0CC] sm:text-[16px]">
             {locale === "fr"
               ? "Cinq étapes, environ 15 minutes. Vous pouvez en sortir à tout moment."
               : "Five curated stops, approximately 15 minutes. You may leave at any time."}
@@ -110,7 +110,7 @@ export function GuidedTourClient() {
                     </span>
                     <span
                       className={cn(
-                        "text-center text-[11px] sm:text-[14px]",
+                        "text-center text-[12px] sm:text-[14px]",
                         isCurrent
                           ? "font-bold text-white"
                           : "font-normal text-[#DDE3EA]"
@@ -214,13 +214,13 @@ export function GuidedTourClient() {
                         ? "Objets à explorer :"
                         : "Artifacts to explore:"}
                     </p>
-                    <ul className="mt-3 space-y-2.5">
+                    <ul className="mt-3 space-y-3">
                       {currentStep.artifactsToExplore.map((item) => (
                         <li key={item.name.fr}>
                           {item.artifactSlug ? (
                             <Link
                               href={`/artifacts/${item.artifactSlug}`}
-                              className="inline-flex min-h-[36px] items-center gap-2 text-[15px] text-white hover:text-[#D9B66F] transition-colors"
+                              className="inline-flex min-h-[44px] items-center gap-2 text-[15px] text-white hover:text-[#D9B66F] transition-colors"
                             >
                               <span>
                                 • {item.name[locale]} ({item.year}){" "}
@@ -244,7 +244,7 @@ export function GuidedTourClient() {
                   <div className="mt-6">
                     <Link
                       href={`/exhibitions/${currentStep.exhibitionSlug}`}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-semibold text-[#8EDCE8] hover:underline"
+                      className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-semibold text-[#8EDCE8] hover:underline"
                     >
                       <span>
                         {locale === "fr"

@@ -71,7 +71,7 @@ export function MemoryJournal() {
                   />
                   <span className="block bg-[#27364B]/50 p-3">
                     <span className="block text-[12px] font-semibold text-[#D9B66F]">{m.year}</span>
-                    <span className="mt-0.5 block text-[14px] font-semibold leading-snug text-white">
+                    <span className="mt-1 block text-[14px] font-semibold leading-snug text-white">
                       {m.name[locale]}
                     </span>
                     <span

@@ -22,7 +22,7 @@ export function MemoryChip({ artifact }: { artifact: Pick<Artifact, "slug" | "ty
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em]",
+        "inline-flex items-center gap-2 rounded-full px-3 py-1 text-[12px] font-bold uppercase tracking-[0.08em]",
         fading
           ? "border border-[#B8C0CC]/60 bg-[#101827]/85 text-[#DDE3EA]"
           : "bg-[#8EDCE8] text-[#101827]"

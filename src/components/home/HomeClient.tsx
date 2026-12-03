@@ -125,7 +125,7 @@ export function HomeClient() {
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-6">
-              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#8A6A1F]">
+              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#7A5C17]">
                 INTRODUCTION
               </p>
               <h2 className="mt-4 font-heading text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#101827] sm:text-[40px] lg:text-[44px]">
@@ -213,7 +213,7 @@ export function HomeClient() {
             />
             <Link
               href="/unusual"
-              className="inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-bold text-[#D9B66F] hover:underline"
+              className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-bold text-[#D9B66F] hover:underline"
             >
               <span>{locale === "fr" ? "Tout voir" : "View all"}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -232,7 +232,7 @@ export function HomeClient() {
                     imageId={item.imageId}
                     className="h-[170px] w-full"
                   />
-                  <div className="absolute left-3.5 top-3.5 z-10">
+                  <div className="absolute left-4 top-4 z-10">
                     <ClassificationBadge type={item.type} />
                   </div>
                 </div>
@@ -273,7 +273,7 @@ export function HomeClient() {
                     ? "Le socle du musée"
                     : "The core of the museum"}
                 </h3>
-                <p className="mt-2.5 text-[15px] leading-[1.6] text-[#44505F]">
+                <p className="mt-3 text-[15px] leading-[1.6] text-[#44505F]">
                   {locale === "fr"
                     ? "Énergies, santé, Internet : les grandes réussites à (re)voir à tout moment."
                     : "Clean energy, medicine, the Internet: enduring achievements to revisit anytime."}
@@ -281,7 +281,7 @@ export function HomeClient() {
               </div>
               <Link
                 href="/exhibitions#permanent"
-                className="mt-6 inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-bold text-[#8A6A1F] hover:underline"
+                className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-[14px] font-bold text-[#7A5C17] hover:underline"
               >
                 <span>
                   {locale === "fr"
@@ -300,7 +300,7 @@ export function HomeClient() {
                     ? "À voir avant la fin"
                     : "See them before they close"}
                 </h3>
-                <p className="mt-2.5 text-[15px] leading-[1.6] text-[#44505F]">
+                <p className="mt-3 text-[15px] leading-[1.6] text-[#44505F]">
                   {locale === "fr"
                     ? "Voix de l’Humanité, Eaux du désert, Innovations 2046 : des éditions limitées."
                     : "Voices of Humanity, Waters of the Desert, 2046 Innovations: seasonal editions."}
@@ -308,7 +308,7 @@ export function HomeClient() {
               </div>
               <Link
                 href="/exhibitions#ephemeral"
-                className="mt-6 inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-bold text-[#8A6A1F] hover:underline"
+                className="mt-6 inline-flex min-h-[44px] items-center gap-2 text-[14px] font-bold text-[#7A5C17] hover:underline"
               >
                 <span>
                   {locale === "fr"

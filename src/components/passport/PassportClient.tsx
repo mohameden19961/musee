@@ -121,7 +121,7 @@ export function PassportClient() {
                     {currentQuestion.question[locale]}
                   </h2>
 
-                  <div className="mt-6 space-y-3.5">
+                  <div className="mt-6 space-y-4">
                     {currentQuestion.options.map((opt) => {
                       const isThisSelected = selectedOption === opt.id;
                       const isThisCorrect =
@@ -236,7 +236,7 @@ export function PassportClient() {
                           "flex h-24 w-24 items-center justify-center rounded-full border-2 transition-transform duration-200 group-hover:scale-105 sm:h-28 sm:w-28",
                           unlocked
                             ? "border-[#D9B66F] bg-[#D9B66F] text-[#101827]"
-                            : "border-dashed border-[#D9B66F] bg-transparent text-[#8791A0]"
+                            : "border-dashed border-[#D9B66F] bg-transparent text-[#B8C0CC]"
                         )}
                       >
                         {unlocked ? (

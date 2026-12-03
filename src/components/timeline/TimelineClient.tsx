@@ -132,7 +132,7 @@ export function TimelineClient() {
                   >
                     {period.range}
                   </span>
-                  <span className="mt-0.5 text-[14px] text-white">
+                  <span className="mt-1 text-[14px] text-white">
                     {period.title[locale]}
                   </span>
                 </button>
@@ -174,7 +174,7 @@ export function TimelineClient() {
                       }}
                       aria-label={`${locale === "fr" ? "Année" : "Year"} ${year}`}
                       aria-pressed={isActive}
-                      className="group relative z-10 flex min-h-[44px] flex-col items-center justify-center px-0.5 cursor-pointer"
+                      className="group relative z-10 flex min-h-[44px] flex-col items-center justify-center px-1 cursor-pointer"
                     >
                       {isActive && (
                         <span
@@ -199,7 +199,7 @@ export function TimelineClient() {
                       />
                       <span
                         className={cn(
-                          "mt-2 text-[11px]",
+                          "mt-2 text-[12px]",
                           isActive
                             ? "font-bold text-[#8EDCE8]"
                             : showLabel
@@ -263,7 +263,7 @@ export function TimelineClient() {
                         setViewMode("year");
                       }}
                       className={cn(
-                        "min-h-[36px] rounded-full px-3 text-[12px] font-semibold transition-colors cursor-pointer",
+                        "min-h-[44px] min-w-[52px] rounded-full px-3 text-[13px] font-semibold transition-colors cursor-pointer",
                         viewMode === "year" && selectedYear === yr
                           ? yr >= 2027
                             ? "bg-[#8EDCE8] text-[#101827]"
@@ -281,7 +281,7 @@ export function TimelineClient() {
                 onClick={() =>
                   setViewMode((m) => (m === "year" ? "period" : "year"))
                 }
-                className="min-h-[40px] rounded-full border border-[#D9B66F] px-4 text-[12px] font-bold text-[#D9B66F] hover:bg-[#D9B66F]/10 cursor-pointer"
+                className="min-h-[44px] rounded-full border border-[#D9B66F] px-4 text-[13px] font-bold text-[#D9B66F] hover:bg-[#D9B66F]/10 cursor-pointer"
               >
                 {viewMode === "year"
                   ? locale === "fr"
@@ -302,7 +302,7 @@ export function TimelineClient() {
                 ? "Filtrer la chronologie par catégorie"
                 : "Filter timeline by category"
             }
-            className="mt-7 flex flex-wrap items-center gap-2.5"
+            className="mt-7 flex flex-wrap items-center gap-3"
           >
             <button
               type="button"
@@ -403,11 +403,11 @@ export function TimelineClient() {
                         <p className="mt-1 text-[13px] text-[#B8C0CC]">
                           {item.categoryLabel[locale]} · {item.year}
                         </p>
-                        <p className="mt-2.5 text-[14px] leading-[1.55] text-[#DDE3EA]">
+                        <p className="mt-3 text-[14px] leading-[1.55] text-[#DDE3EA]">
                           {item.summary[locale]}
                         </p>
                       </div>
-                      <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-bold text-[#D9B66F]">
+                      <span className="mt-4 inline-flex items-center gap-2 text-[13px] font-bold text-[#D9B66F]">
                         <span>
                           {locale === "fr"
                             ? "Explorer l’objet"

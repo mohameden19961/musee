@@ -145,7 +145,7 @@ export function AccessibilityPanel({ tone = "dark" }: { tone?: "dark" | "ivory" 
                   >
                     <span>
                       <span className="block text-[15px] font-semibold">{t.label[locale]}</span>
-                      <span className="mt-0.5 block text-[13px] text-[#DDE3EA]">{t.hint[locale]}</span>
+                      <span className="mt-1 block text-[13px] text-[#DDE3EA]">{t.hint[locale]}</span>
                     </span>
                     <span
                       aria-hidden="true"

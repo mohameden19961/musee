@@ -37,7 +37,7 @@ export function ArtifactCard({
         "group flex flex-col overflow-hidden rounded-[4px] transition-transform duration-300 hover:-translate-y-1",
         isDark
           ? "border border-[#27364B] bg-[#27364B]/45 hover:border-[#D9B66F]/60"
-          : "border border-[#D9D2C0] bg-white hover:border-[#8A6A1F]",
+          : "border border-[#D9D2C0] bg-white hover:border-[#7A5C17]",
         className
       )}
     >
@@ -68,7 +68,7 @@ export function ArtifactCard({
           </h3>
           <p
             className={cn(
-              "mt-1.5 text-[13px] font-semibold",
+              "mt-2 text-[13px] font-semibold",
               isDark ? "text-[#D9B66F]" : "text-[#44505F]"
             )}
           >
@@ -77,12 +77,12 @@ export function ArtifactCard({
           <OriginBadge
             origin={artifact.origin}
             surface={surface}
-            className="mt-1.5 text-[12px]"
+            className="mt-2 text-[12px]"
           />
           {showDescription && (
             <p
               className={cn(
-                "mt-2.5 text-[14px] leading-[1.55]",
+                "mt-3 text-[14px] leading-[1.55]",
                 isDark ? "text-[#DDE3EA]" : "text-[#44505F]"
               )}
             >
@@ -93,8 +93,8 @@ export function ArtifactCard({
 
         <span
           className={cn(
-            "mt-4 inline-flex items-center gap-1.5 text-[13px] font-bold transition-transform duration-200 group-hover:translate-x-1",
-            isDark ? "text-[#D9B66F]" : "text-[#8A6A1F]"
+            "mt-4 inline-flex items-center gap-2 text-[13px] font-bold transition-transform duration-200 group-hover:translate-x-1",
+            isDark ? "text-[#D9B66F]" : "text-[#7A5C17]"
           )}
         >
           <span>{locale === "fr" ? "Voir l’objet" : "View artifact"}</span>
