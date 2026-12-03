@@ -105,6 +105,7 @@ export const EXHIBITIONS: Exhibition[] = [
       "jwst-telescope",
       "lunar-gateway",
       "mars-home",
+      "fast-radio-bursts",
     ],
   },
   {
@@ -138,6 +139,8 @@ export const EXHIBITIONS: Exhibition[] = [
       "solar-cooker",
       "solar-desalination",
       "green-city",
+      "compact-fusion",
+      "breathing-concrete",
       "solar-lamp-tree",
       "plastic-eating-bacteria",
       "fog-catcher-bottle",

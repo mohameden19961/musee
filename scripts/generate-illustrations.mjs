@@ -919,6 +919,45 @@ const SCENES = {
     s += `<path d="M1080 300 L1050 420 M1120 300 L1150 420" stroke="${CYAN}" stroke-width="16"/><circle cx="1100" cy="460" r="56" fill="${GOLD}"/><circle cx="1100" cy="460" r="38" fill="none" stroke="#8A6A1F" stroke-width="5"/>`;
     return s + floor(accent);
   },
+
+  "ART-FRB": ({ accent }) => {
+    let s = stars(2007, 120, 700);
+    // radiotélescope
+    s += `<path d="M520 520 A260 140 0 0 0 1000 520 Z" fill="${SLATE}" stroke="${IVORY}" stroke-opacity="0.8" stroke-width="5" transform="rotate(-24 760 520)"/>`;
+    s += `<line x1="760" y1="520" x2="660" y2="380" stroke="${IVORY}" stroke-width="5"/><circle cx="660" cy="380" r="12" fill="${GOLD}"/>`;
+    s += `<path d="M720 560 L680 ${FLOOR} M800 560 L840 ${FLOOR}" stroke="${IVORY}" stroke-opacity="0.7" stroke-width="10"/>`;
+    // le sursaut : une impulsion fine
+    s += `<polyline points="200,200 520,200 560,200 575,60 590,330 605,200 1400,200" fill="none" stroke="${GOLD}" stroke-width="6" stroke-linejoin="round"/>`;
+    s += `<circle cx="1320" cy="140" r="34" fill="${CYAN}" fill-opacity="0.25"/><circle cx="1320" cy="140" r="12" fill="${CYAN}"/>`;
+    return s + floor(accent);
+  },
+
+  "ART-FUSION": ({ accent }) => {
+    let s = arches(accent);
+    s += `<rect x="460" y="400" width="680" height="300" rx="10" fill="${SLATE}" stroke="${IVORY}" stroke-opacity="0.5" stroke-width="4"/>`;
+    for (let i = 0; i < 6; i++) s += `<line x1="${500 + i * 120}" y1="400" x2="${500 + i * 120}" y2="700" stroke="${IVORY}" stroke-opacity="0.15" stroke-width="3"/>`;
+    s += `<ellipse cx="800" cy="550" rx="220" ry="90" fill="none" stroke="${GOLD}" stroke-width="22"/>`;
+    s += `<ellipse cx="800" cy="550" rx="160" ry="52" fill="${CYAN}" fill-opacity="0.35"/>`;
+    s += `<ellipse cx="800" cy="550" rx="90" ry="24" fill="${IVORY}" fill-opacity="0.9"/>`;
+    s += sun(1260, 220, 50, GOLD);
+    return s + floor(accent);
+  },
+
+  "ART-BREATHING-CONCRETE": ({ accent }) => {
+    let s = arches(accent);
+    s += `<rect x="300" y="240" width="300" height="300" fill="${CYAN}" fill-opacity="0.08" stroke="${IVORY}" stroke-opacity="0.6" stroke-width="5"/><line x1="450" y1="240" x2="450" y2="540" stroke="${IVORY}" stroke-opacity="0.6" stroke-width="5"/><line x1="300" y1="390" x2="600" y2="390" stroke="${IVORY}" stroke-opacity="0.6" stroke-width="5"/>`;
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) {
+      const x = 720 + c * 110 + (r % 2) * 55;
+      s += `<rect x="${x}" y="${300 + r * 80}" width="100" height="70" fill="${IVORY}" fill-opacity="${0.55 + ((r + c) % 3) * 0.1}"/>`;
+    }
+    const rand = rng(2046);
+    for (let i = 0; i < 18; i++) {
+      const x = r1(700 + rand() * 720), y = r1(160 + rand() * 120), rr = r1(8 + rand() * 16);
+      s += `<circle cx="${x}" cy="${y}" r="${rr}" fill="none" stroke="${CYAN}" stroke-width="3" opacity="0.8"/>`;
+    }
+    s += `<text x="1060" y="150" text-anchor="middle" font-family="sans-serif" font-size="44" font-weight="700" fill="${CYAN}">CO₂</text>`;
+    return s + floor(accent);
+  },
 };
 
 /* ---------- registre (miroir de src/lib/image-assets.ts) ---------- */
@@ -965,6 +1004,9 @@ const ASSETS = {
   "ART-MICRO-IRRIGATION": ["#4A4220", "gold"],
   "ART-PETASE": ["#1F4A3A", "cyan"],
   "ART-NUIT-INFO": ["#1B2A44", "gold"],
+  "ART-FRB": ["#1B2A44", "gold"],
+  "ART-FUSION": ["#27364B", "cyan"],
+  "ART-BREATHING-CONCRETE": ["#1F4A3A", "cyan"],
   "ART-LEPINE": ["#27364B", "cyan"],
 };
 

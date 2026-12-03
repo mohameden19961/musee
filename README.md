@@ -44,7 +44,7 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Images
-- `public/images/illustrations/*.svg` — 42 original illustrations, one per asset of `src/lib/image-assets.ts` (`npm run images:illustrations` regenerates them).
+- `public/images/illustrations/*.svg` — 45 original illustrations, one per asset of `src/lib/image-assets.ts` (`npm run images:illustrations` regenerates them).
 - Drop a photo at the path listed in `docs/IMAGE-ASSET-REQUEST.md` (e.g. `public/images/hero-museum.webp`): `npm run dev` / `npm run build` detect it automatically (`npm run images:sync`) and it replaces the illustration.
 
 ### Quality Checks & Production Build
@@ -102,7 +102,7 @@ docs/
 4. **Interactive 2006–2046 Timeline** — Four narrative periods, selectable year ruler (`2006–2046`), and category filters.
 5. **5-Step Guided Tour** — Progress tracker, artifact deep links, exit confirmation modal, and completion summary.
 6. **Museum Quiz & Visitor Passport** — Interactive 5-question quiz and room-stamp tracker persisted in `localStorage`.
-7. **Fading Memories of the Future** (« vos souvenirs du futur commencent déjà à s’effacer ») — from the first visit, pictures of the 14 imagined exhibits slowly lose their colour (~12 min). Opening an exhibit revives its memory; progress shows in the header gauge, on the homepage (“Le temps presse”) and in the passport journal (`/passport#souvenirs`). Only pictures fade, never text. Source: `src/lib/memories.ts`, `src/components/experience/`.
+7. **Fading Memories of the Future** (« vos souvenirs du futur commencent déjà à s’effacer ») — from the first visit, pictures of the 16 imagined exhibits slowly lose their colour (~12 min). Opening an exhibit revives its memory; progress shows in the header gauge, on the homepage (“Le temps presse”) and in the passport journal (`/passport#souvenirs`). Only pictures fade, never text. Source: `src/lib/memories.ts`, `src/components/experience/`.
 8. **Who made it happen?** — every artifact has an origin taken from the brief: slightly mad scientists, inventors & Lépine contest, passionate collectives, committed teams, happy accidents. Shown on each artifact and filterable in the Explorer.
 9. **Nuitudiants’ Workshop** (`/atelier`) — visitors propose their own invention for 2046 (prompt “sparks”, validation, wall of proposals). Stored only in the visitor’s browser.
 10. **Visitor accessibility panel** — text size (100/115/130 %), higher contrast, easier reading (dyslexia-friendly spacing), reduce motion, turn off fading; plus “Listen to the label” (speech synthesis) on every artifact.

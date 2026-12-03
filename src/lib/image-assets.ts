@@ -457,6 +457,39 @@ export const IMAGE_ASSETS: Record<string, ImageAssetConfig> = {
     accent: "cyan",
     aspectRatio: "4 / 3",
   },
+  "ART-FRB": {
+    id: "ART-FRB",
+    src: "/images/fast-radio-bursts.webp",
+    alt: {
+      fr: "Radiotélescope parabolique sous un ciel étoilé, traversé par un éclair radio",
+      en: "Radio dish under a starry sky, crossed by a radio flash",
+    },
+    gradientTop: "#1B2A44",
+    accent: "gold",
+    aspectRatio: "4 / 3",
+  },
+  "ART-FUSION": {
+    id: "ART-FUSION",
+    src: "/images/compact-fusion.webp",
+    alt: {
+      fr: "Anneau magnétique enfermant un plasma lumineux, posé dans un conteneur",
+      en: "Magnetic ring holding a glowing plasma inside a container",
+    },
+    gradientTop: "#27364B",
+    accent: "cyan",
+    aspectRatio: "4 / 3",
+  },
+  "ART-BREATHING-CONCRETE": {
+    id: "ART-BREATHING-CONCRETE",
+    src: "/images/breathing-concrete.webp",
+    alt: {
+      fr: "Mur de béton clair absorbant des bulles de CO₂, devant une fenêtre de classe",
+      en: "Pale concrete wall absorbing CO₂ bubbles beside a classroom window",
+    },
+    gradientTop: "#1F4A3A",
+    accent: "cyan",
+    aspectRatio: "4 / 3",
+  },
   "ART-NUIT-INFO": {
     id: "ART-NUIT-INFO",
     src: "/images/nuit-de-l-info.webp",

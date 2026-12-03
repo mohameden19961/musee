@@ -1188,6 +1188,128 @@ export const ARTIFACTS: Artifact[] = [
     },
     relatedSlugs: ["generative-ai", "universal-teacher", "chinguetti-manuscripts"],
   },
+  {
+    id: "art-fast-radio-bursts",
+    slug: "fast-radio-bursts",
+    name: {
+      fr: "Sursauts radio rapides",
+      en: "Fast Radio Bursts",
+    },
+    year: 2007,
+    category: "space",
+    categoryLabel: { fr: "Espace", en: "Space" },
+    type: "historical",
+    origin: "serendipity",
+    exhibitionSlug: "space-exploration",
+    imageId: "ART-FRB",
+    subtitle: {
+      fr: "Un signal oublié dans de vieilles archives",
+      en: "A signal forgotten in old archives",
+    },
+    shortDescription: {
+      fr: "En 2007, en fouillant des données de 2001 du radiotélescope de Parkes, un étudiant repère un flash radio de quelques millisecondes venu d’une autre galaxie.",
+      en: "In 2007, while digging through 2001 data from the Parkes radio telescope, a student spotted a radio flash lasting a few milliseconds, coming from another galaxy.",
+    },
+    context: {
+      fr: "L’astronome Duncan Lorimer confie à un étudiant, David Narkevic, la relecture d’anciennes observations à la recherche de pulsars. Il y trouve tout autre chose : le « sursaut de Lorimer ».",
+      en: "Astronomer Duncan Lorimer asked a student, David Narkevic, to re-examine old observations in search of pulsars. He found something else entirely: the “Lorimer burst”.",
+    },
+    problem: {
+      fr: "Une grande partie de la matière ordinaire de l’Univers restait introuvable : on savait qu’elle existait, sans réussir à la mesurer.",
+      en: "Much of the Universe’s ordinary matter was missing: we knew it existed but could not measure it.",
+    },
+    innovation: {
+      fr: "En traversant l’espace, chaque sursaut est légèrement « étiré » par la matière qu’il rencontre. Mesurer ce retard revient à peser ce qui se trouve entre les galaxies.",
+      en: "As it crosses space, each burst is slightly “stretched” by the matter it meets. Measuring that delay amounts to weighing what lies between galaxies.",
+    },
+    impact: {
+      fr: "Des milliers de sursauts détectés depuis ; en 2020, ils ont permis de retrouver la matière « manquante » de l’Univers. Une découverte née d’un coup d’œil dans les archives.",
+      en: "Thousands of bursts detected since; in 2020 they helped locate the Universe’s “missing” matter. A discovery born from a glance at the archives.",
+    },
+    relatedSlugs: ["jwst-telescope", "plastic-eating-bacteria", "compact-fusion"],
+    isUnusual: true,
+  },
+  {
+    id: "art-compact-fusion",
+    slug: "compact-fusion",
+    name: {
+      fr: "Étoile de poche",
+      en: "Pocket Star",
+    },
+    year: 2044,
+    category: "environment",
+    categoryLabel: { fr: "Environnement", en: "Environment" },
+    type: "fictional",
+    origin: "visionary",
+    exhibitionSlug: "environment-climate",
+    imageId: "ART-FUSION",
+    subtitle: {
+      fr: "Le pari des savants un peu fous : allumer une étoile dans un conteneur",
+      en: "The mad scientists’ bet: lighting a star inside a container",
+    },
+    shortDescription: {
+      fr: "Projection imaginée : un réacteur à fusion de la taille d’un conteneur alimente un quartier entier sans CO₂ ni déchets à vie longue.",
+      en: "Imagined projection: a container-sized fusion reactor powers a whole district with no CO₂ and no long-lived waste.",
+    },
+    context: {
+      fr: "Point de départ réel : en décembre 2022, le laboratoire américain NIF obtient pour la première fois plus d’énergie de la fusion que les lasers n’en ont déposé dans la cible. Dans ce futur imaginé, une poignée de chercheurs jugés « un peu fous » miniaturise l’idée.",
+      en: "Real starting point: in December 2022, the US NIF laboratory first got more energy out of fusion than its lasers delivered to the target. In this imagined future, a handful of researchers called “a bit mad” miniaturise the idea.",
+    },
+    problem: {
+      fr: "Sortir des énergies fossiles exige une source propre qui fonctionne jour et nuit, même sans vent ni soleil.",
+      en: "Leaving fossil fuels behind needs a clean source that runs day and night, even without wind or sun.",
+    },
+    innovation: {
+      fr: "Des aimants supraconducteurs compacts confinent un plasma plus chaud que le cœur du Soleil ; l’hydrogène lourd vient de l’eau de mer.",
+      en: "Compact superconducting magnets confine a plasma hotter than the Sun’s core; the heavy hydrogen comes from seawater.",
+    },
+    impact: {
+      fr: "Des « étoiles de poche » installées près des usines de dessalement, pour l’eau et l’électricité des villes du désert.",
+      en: "“Pocket stars” set beside desalination plants, supplying water and power to desert cities.",
+    },
+    relatedSlugs: ["solar-desalination", "green-city", "fast-radio-bursts"],
+  },
+  {
+    id: "art-breathing-concrete",
+    slug: "breathing-concrete",
+    name: {
+      fr: "Le béton qui respire",
+      en: "Breathing Concrete",
+    },
+    year: 2046,
+    category: "environment",
+    categoryLabel: { fr: "Environnement", en: "Environment" },
+    type: "fictional",
+    origin: "serendipity",
+    exhibitionSlug: "environment-climate",
+    imageId: "ART-BREATHING-CONCRETE",
+    subtitle: {
+      fr: "Une colle ratée par un club de chimie… qui capte le CO₂",
+      en: "A failed glue from a chemistry club… that captures CO₂",
+    },
+    shortDescription: {
+      fr: "Invention imaginée : en 2046, une colle « ratée » par des lycéens s’avère capable d’absorber le CO₂ de l’air en durcissant. Le dernier objet du musée.",
+      en: "Imagined invention: in 2046, a “failed” glue made by high-school students turns out to absorb CO₂ from the air as it hardens. The museum’s last exhibit.",
+    },
+    context: {
+      fr: "Dans ce futur imaginé, un club de chimie oublie un mélange sur le rebord d’une fenêtre pendant les vacances. Au retour, la colle est devenue une pierre plus lourde que prévu : elle a « mangé » le dioxyde de carbone de l’air.",
+      en: "In this imagined future, a school chemistry club leaves a mixture on a windowsill over the holidays. On their return, the glue has turned into a stone heavier than expected: it has “eaten” carbon dioxide from the air.",
+    },
+    problem: {
+      fr: "Le ciment représente environ 8 % des émissions mondiales de CO₂ ; il faut bâtir les villes de demain sans réchauffer la planète.",
+      en: "Cement accounts for about 8% of global CO₂ emissions; tomorrow’s cities must be built without heating the planet.",
+    },
+    innovation: {
+      fr: "Un liant minéral qui fixe le CO₂ sous forme de calcaire pendant des mois, en devenant plus solide à chaque saison.",
+      en: "A mineral binder that locks CO₂ away as limestone for months, growing stronger every season.",
+    },
+    impact: {
+      fr: "Chaque mur devient un petit puits de carbone. La preuve qu’en 2046 encore, un hasard heureux peut changer l’avenir.",
+      en: "Every wall becomes a small carbon sink. Proof that in 2046, a happy accident can still change the future.",
+    },
+    relatedSlugs: ["plastic-eating-bacteria", "smart-recycling", "green-city"],
+    isUnusual: true,
+  },
 ];
 
 export function getArtifactBySlug(slug: string): Artifact | undefined {
