@@ -55,6 +55,8 @@ export function ExhibitionDetailClient({
       <section className="relative overflow-hidden bg-[#101827]">
         <ImagePlaceholder
           imageId={exhibition.coverImageId}
+          preload
+          textScrim
           className="min-h-[360px] md:min-h-[520px] lg:min-h-[600px]"
         >
           <div className="relative z-20">

@@ -13,8 +13,9 @@ export const ARTIFACTS: Artifact[] = [
     category: "technology",
     categoryLabel: { fr: "Technologie", en: "Technology" },
     type: "historical",
+    origin: "team",
     exhibitionSlug: "technology-ai",
-    imageId: "ROOM-01",
+    imageId: "ART-SMARTPHONE",
     subtitle: {
       fr: "L’informatique mobile accessible au quotidien",
       en: "Everyday mobile computing in every pocket",
@@ -52,8 +53,9 @@ export const ARTIFACTS: Artifact[] = [
     category: "technology",
     categoryLabel: { fr: "Technologie", en: "Technology" },
     type: "historical",
+    origin: "collective",
     exhibitionSlug: "technology-ai",
-    imageId: "ROOM-01",
+    imageId: "ART-GEN-AI",
     subtitle: {
       fr: "Modèles de langage et création assistée à grande échelle",
       en: "Large-scale language models and assisted creation",
@@ -91,8 +93,9 @@ export const ARTIFACTS: Artifact[] = [
     category: "technology",
     categoryLabel: { fr: "Technologie", en: "Technology" },
     type: "fictional",
+    origin: "team",
     exhibitionSlug: "technology-ai",
-    imageId: "ROOM-01",
+    imageId: "ART-ROBOTS",
     subtitle: {
       fr: "Compagnons robotiques sûrs pour l’autonomie à domicile",
       en: "Safe robotic companions supporting independence at home",
@@ -130,8 +133,9 @@ export const ARTIFACTS: Artifact[] = [
     category: "technology",
     categoryLabel: { fr: "Technologie", en: "Technology" },
     type: "fictional",
+    origin: "collective",
     exhibitionSlug: "technology-ai",
-    imageId: "ROOM-01",
+    imageId: "ART-TEACHER",
     subtitle: {
       fr: "Tuteur éducatif hors ligne dans toutes les langues locales",
       en: "Offline educational tutor in every local language",
@@ -169,6 +173,7 @@ export const ARTIFACTS: Artifact[] = [
     category: "technology",
     categoryLabel: { fr: "Technologie", en: "Technology" },
     type: "fictional",
+    origin: "inventor",
     exhibitionSlug: "technology-ai",
     imageId: "ART-TRANSLATOR",
     subtitle: {
@@ -211,8 +216,9 @@ export const ARTIFACTS: Artifact[] = [
     category: "health",
     categoryLabel: { fr: "Santé", en: "Health" },
     type: "historical",
+    origin: "team",
     exhibitionSlug: "health-medicine",
-    imageId: "ROOM-02",
+    imageId: "ART-GENOME",
     subtitle: {
       fr: "Passer de milliards d’euros à moins de 1 000 dollars par génome",
       en: "From billion-dollar projects to under $1,000 per genome",
@@ -250,8 +256,9 @@ export const ARTIFACTS: Artifact[] = [
     category: "health",
     categoryLabel: { fr: "Santé", en: "Health" },
     type: "historical",
+    origin: "visionary",
     exhibitionSlug: "health-medicine",
-    imageId: "ROOM-02",
+    imageId: "ART-MRNA",
     subtitle: {
       fr: "Une nouvelle plateforme biologique née de décennies de recherche",
       en: "A new biological platform built on decades of research",
@@ -289,8 +296,9 @@ export const ARTIFACTS: Artifact[] = [
     category: "health",
     categoryLabel: { fr: "Santé", en: "Health" },
     type: "historical",
+    origin: "visionary",
     exhibitionSlug: "health-medicine",
-    imageId: "ROOM-02",
+    imageId: "ART-CRISPR",
     subtitle: {
       fr: "Éditer avec précision l’ADN pour traiter la drépanocytose",
       en: "Precision gene editing to treat sickle cell disease",
@@ -328,6 +336,7 @@ export const ARTIFACTS: Artifact[] = [
     category: "health",
     categoryLabel: { fr: "Santé", en: "Health" },
     type: "fictional",
+    origin: "team",
     exhibitionSlug: "health-medicine",
     imageId: "ART-SMART-DOCTOR",
     subtitle: {
@@ -369,8 +378,9 @@ export const ARTIFACTS: Artifact[] = [
     category: "space",
     categoryLabel: { fr: "Espace", en: "Space" },
     type: "historical",
+    origin: "team",
     exhibitionSlug: "space-exploration",
-    imageId: "ROOM-03",
+    imageId: "ART-ROCKETS",
     subtitle: {
       fr: "Le premier retour contrôlé d’un propulseur orbital sur Terre",
       en: "First controlled return of an orbital-class rocket booster",
@@ -408,8 +418,9 @@ export const ARTIFACTS: Artifact[] = [
     category: "space",
     categoryLabel: { fr: "Espace", en: "Space" },
     type: "historical",
+    origin: "collective",
     exhibitionSlug: "space-exploration",
-    imageId: "ROOM-03",
+    imageId: "ART-JWST",
     subtitle: {
       fr: "Observer les premières galaxies et les atmosphères d’exoplanètes",
       en: "Observing the earliest galaxies and exoplanet atmospheres",
@@ -447,8 +458,9 @@ export const ARTIFACTS: Artifact[] = [
     category: "space",
     categoryLabel: { fr: "Espace", en: "Space" },
     type: "fictional",
+    origin: "collective",
     exhibitionSlug: "space-exploration",
-    imageId: "ROOM-03",
+    imageId: "ART-GATEWAY",
     subtitle: {
       fr: "Observatoire coopératif au pôle Sud lunaire",
       en: "Cooperative observatory at the lunar south pole",
@@ -486,6 +498,7 @@ export const ARTIFACTS: Artifact[] = [
     category: "space",
     categoryLabel: { fr: "Espace", en: "Space" },
     type: "fictional",
+    origin: "team",
     exhibitionSlug: "space-exploration",
     imageId: "ART-MARS-HOME",
     subtitle: {
@@ -527,6 +540,7 @@ export const ARTIFACTS: Artifact[] = [
     category: "environment",
     categoryLabel: { fr: "Environnement", en: "Environment" },
     type: "historical",
+    origin: "inventor",
     exhibitionSlug: "environment-climate",
     imageId: "ART-SOLAR-COOKER",
     subtitle: {
@@ -567,6 +581,7 @@ export const ARTIFACTS: Artifact[] = [
     category: "environment",
     categoryLabel: { fr: "Environnement", en: "Environment" },
     type: "historical",
+    origin: "collective",
     exhibitionSlug: "environment-climate",
     imageId: "ART-SOLAR-RISE",
     subtitle: {
@@ -606,6 +621,7 @@ export const ARTIFACTS: Artifact[] = [
     category: "environment",
     categoryLabel: { fr: "Environnement", en: "Environment" },
     type: "historical",
+    origin: "inventor",
     exhibitionSlug: "environment-climate",
     imageId: "ART-SMART-RECYCLING",
     subtitle: {
@@ -645,6 +661,7 @@ export const ARTIFACTS: Artifact[] = [
     category: "environment",
     categoryLabel: { fr: "Environnement", en: "Environment" },
     type: "fictional",
+    origin: "team",
     exhibitionSlug: "environment-climate",
     imageId: "ART-DESALINATION",
     subtitle: {
@@ -685,6 +702,7 @@ export const ARTIFACTS: Artifact[] = [
     category: "environment",
     categoryLabel: { fr: "Environnement", en: "Environment" },
     type: "fictional",
+    origin: "collective",
     exhibitionSlug: "environment-climate",
     imageId: "ART-GREEN-CITY",
     subtitle: {
@@ -725,6 +743,7 @@ export const ARTIFACTS: Artifact[] = [
     category: "environment",
     categoryLabel: { fr: "Environnement", en: "Environment" },
     type: "fictional",
+    origin: "inventor",
     exhibitionSlug: "environment-climate",
     imageId: "ART-SOLAR-TREE",
     subtitle: {
@@ -765,6 +784,7 @@ export const ARTIFACTS: Artifact[] = [
     category: "environment",
     categoryLabel: { fr: "Environnement", en: "Environment" },
     type: "fictional",
+    origin: "inventor",
     exhibitionSlug: "environment-climate",
     imageId: "ART-AQUA",
     subtitle: {
@@ -806,8 +826,9 @@ export const ARTIFACTS: Artifact[] = [
     category: "agriculture",
     categoryLabel: { fr: "Agriculture", en: "Agriculture" },
     type: "historical",
+    origin: "inventor",
     exhibitionSlug: "agriculture-food",
-    imageId: "ROOM-05",
+    imageId: "ART-MICRO-IRRIGATION",
     subtitle: {
       fr: "Apporter chaque goutte directement aux racines grâce au pompage solaire",
       en: "Delivering every drop directly to roots with solar pumping",
@@ -845,6 +866,7 @@ export const ARTIFACTS: Artifact[] = [
     category: "agriculture",
     categoryLabel: { fr: "Agriculture", en: "Agriculture" },
     type: "fictional",
+    origin: "collective",
     exhibitionSlug: "agriculture-food",
     imageId: "ART-DESERT-AGRI",
     subtitle: {
@@ -885,6 +907,7 @@ export const ARTIFACTS: Artifact[] = [
     category: "agriculture",
     categoryLabel: { fr: "Agriculture", en: "Agriculture" },
     type: "fictional",
+    origin: "inventor",
     exhibitionSlug: "agriculture-food",
     imageId: "ART-FLOATING-GARDEN",
     subtitle: {
@@ -927,6 +950,7 @@ export const ARTIFACTS: Artifact[] = [
     category: "humanity",
     categoryLabel: { fr: "Réussites humaines", en: "Human Achievements" },
     type: "historical",
+    origin: "collective",
     exhibitionSlug: "human-achievements",
     imageId: "ART-GREAT-GREEN-WALL",
     subtitle: {
@@ -968,6 +992,7 @@ export const ARTIFACTS: Artifact[] = [
     category: "humanity",
     categoryLabel: { fr: "Réussites humaines", en: "Human Achievements" },
     type: "historical",
+    origin: "collective",
     exhibitionSlug: "human-achievements",
     imageId: "ART-CHINGUETTI",
     subtitle: {
@@ -1009,6 +1034,7 @@ export const ARTIFACTS: Artifact[] = [
     category: "humanity",
     categoryLabel: { fr: "Réussites humaines", en: "Human Achievements" },
     type: "fictional",
+    origin: "collective",
     exhibitionSlug: "human-achievements",
     imageId: "ART-LANGUAGES",
     subtitle: {
@@ -1037,6 +1063,130 @@ export const ARTIFACTS: Artifact[] = [
     },
     relatedSlugs: ["chinguetti-manuscripts", "pocket-translator", "universal-teacher"],
     isUnusual: true,
+  },
+  // ADDITIONS — origins of human achievements (2026 brief)
+  {
+    id: "art-plastic-eating-bacteria",
+    slug: "plastic-eating-bacteria",
+    name: {
+      fr: "Bactérie mangeuse de plastique",
+      en: "Plastic-Eating Bacterium",
+    },
+    year: 2016,
+    category: "environment",
+    categoryLabel: { fr: "Environnement", en: "Environment" },
+    type: "historical",
+    origin: "serendipity",
+    exhibitionSlug: "environment-climate",
+    imageId: "ART-PETASE",
+    subtitle: {
+      fr: "Un hasard heureux trouvé près d’un centre de recyclage",
+      en: "A happy accident found next to a recycling site",
+    },
+    shortDescription: {
+      fr: "En 2016, une équipe japonaise décrit Ideonella sakaiensis, une bactérie capable de décomposer le PET des bouteilles.",
+      en: "In 2016, a Japanese team described Ideonella sakaiensis, a bacterium able to break down the PET used in bottles.",
+    },
+    context: {
+      fr: "En analysant des échantillons prélevés près d’un site de recyclage de bouteilles à Sakai (Japon), des chercheurs découvrent un micro-organisme qui se nourrit de plastique.",
+      en: "While analysing samples collected near a bottle-recycling site in Sakai, Japan, researchers found a microorganism that feeds on plastic.",
+    },
+    problem: {
+      fr: "Le PET met des siècles à se dégrader et s’accumule dans les sols comme dans les océans.",
+      en: "PET takes centuries to degrade and accumulates in soils and oceans alike.",
+    },
+    innovation: {
+      fr: "Deux enzymes, la PETase et la MHETase, découpent le plastique en ses briques de base. En 2018, en étudiant sa structure, une équipe britannique et américaine rend par hasard l’enzyme plus efficace.",
+      en: "Two enzymes, PETase and MHETase, cut the plastic back into its building blocks. In 2018, while studying its structure, a British-American team accidentally made the enzyme more efficient.",
+    },
+    impact: {
+      fr: "Ouvre la voie au recyclage enzymatique : des enzymes optimisées sont désormais testées à l’échelle industrielle.",
+      en: "Opened the way to enzymatic recycling: optimised enzymes are now being tested at industrial scale.",
+    },
+    relatedSlugs: ["smart-recycling", "fog-catcher-bottle", "solar-rise"],
+    isUnusual: true,
+  },
+  {
+    id: "art-fog-catcher-bottle",
+    slug: "fog-catcher-bottle",
+    name: {
+      fr: "Gourde attrape-brume",
+      en: "Fog-Catcher Bottle",
+    },
+    year: 2031,
+    category: "environment",
+    categoryLabel: { fr: "Environnement", en: "Environment" },
+    type: "fictional",
+    origin: "inventor",
+    exhibitionSlug: "environment-climate",
+    imageId: "ART-LEPINE",
+    subtitle: {
+      fr: "L’invention de concours Lépine qui boit le brouillard",
+      en: "The Lépine-contest invention that drinks the fog",
+    },
+    shortDescription: {
+      fr: "Invention imaginée : une gourde à filet bio-inspiré qui condense la brume du matin en eau potable.",
+      en: "Imagined invention: a bottle with a bio-inspired mesh that turns morning fog into drinking water.",
+    },
+    context: {
+      fr: "Dans ce futur imaginé, une lycéenne présente au concours Lépine 2031 une gourde inspirée d’un scarabée du désert du Namib qui boit la brume sur son dos.",
+      en: "In this imagined future, a high-school student presents a bottle at the 2031 Lépine contest, inspired by a Namib desert beetle that drinks fog off its back.",
+    },
+    problem: {
+      fr: "Sur les côtes arides, la brume est abondante chaque matin alors que l’eau potable manque.",
+      en: "On arid coastlines, fog is plentiful every morning while drinking water is scarce.",
+    },
+    innovation: {
+      fr: "Un filet alternant zones hydrophiles et hydrophobes canalise les gouttelettes vers un filtre à charbon intégré, sans électricité.",
+      en: "A mesh alternating water-loving and water-repelling zones channels droplets into a built-in charcoal filter, with no electricity.",
+    },
+    impact: {
+      fr: "Un objet simple et réparable, diffusé en kit libre de droits dans les villages côtiers.",
+      en: "A simple, repairable object shared as a royalty-free kit across coastal villages.",
+    },
+    relatedSlugs: ["aquafuture", "solar-desalination", "plastic-eating-bacteria"],
+    isUnusual: true,
+    isMauritania: true,
+  },
+  {
+    id: "art-nuit-de-l-info",
+    slug: "nuit-de-l-info",
+    name: {
+      fr: "La Nuit de l’Info",
+      en: "La Nuit de l’Info",
+    },
+    year: 2007,
+    category: "humanity",
+    categoryLabel: { fr: "Réussites humaines", en: "Human Achievements" },
+    type: "historical",
+    origin: "collective",
+    exhibitionSlug: "human-achievements",
+    imageId: "ART-NUIT-INFO",
+    subtitle: {
+      fr: "Une nuit pour coder ensemble, du coucher au lever du soleil",
+      en: "One night of coding together, from sunset to sunrise",
+    },
+    shortDescription: {
+      fr: "Depuis 2007, des milliers d’étudiantes et d’étudiants relèvent chaque mois de décembre des défis informatiques pendant toute une nuit.",
+      en: "Since 2007, thousands of students take on computing challenges through an entire night every December.",
+    },
+    context: {
+      fr: "Née en France en 2007, la Nuit de l’Info réunit chaque année des équipes d’étudiants, des enseignants et des partenaires autour d’un sujet commun.",
+      en: "Founded in France in 2007, La Nuit de l’Info brings together student teams, teachers and partners around a shared brief every year.",
+    },
+    problem: {
+      fr: "Concevoir un projet numérique complet, en équipe et sous contrainte de temps, reste une expérience rare pendant les études.",
+      en: "Building a complete digital project as a team, against the clock, remains a rare experience during studies.",
+    },
+    innovation: {
+      fr: "Un sujet dévoilé au coucher du soleil, des défis proposés par des partenaires, et une livraison au lever du jour.",
+      en: "A brief revealed at sunset, extra challenges offered by partners, and delivery at sunrise.",
+    },
+    impact: {
+      fr: "Vingt éditions de créativité, de partage et de convivialité… et ce musée, conçu pendant la 20ème édition.",
+      en: "Twenty editions of creativity, sharing and friendship… and this museum, built during the 20th edition.",
+    },
+    relatedSlugs: ["generative-ai", "universal-teacher", "chinguetti-manuscripts"],
   },
 ];
 

@@ -11,6 +11,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { MemoryJournal } from "@/components/experience/MemoryJournal";
 
 export function PassportClient() {
   const { locale, visitedRooms, setQuizScore } = useMuseum();
@@ -261,6 +262,8 @@ export function PassportClient() {
             </aside>
           </div>
         </Container>
+
+        <MemoryJournal />
       </main>
 
       <Footer />

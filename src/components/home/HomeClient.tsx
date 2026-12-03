@@ -19,10 +19,14 @@ import {
   ExhibitionModeBadge,
 } from "@/components/ui/Badge";
 import { ExhibitionCard } from "@/components/museum/ExhibitionCard";
+import { AtelierInvite, TimePressesSection } from "@/components/experience/HomeExtras";
+import { useA11yPrefs } from "@/lib/a11y-prefs";
 
 export function HomeClient() {
   const { locale } = useMuseum();
-  const shouldReduceMotion = useReducedMotion();
+  const systemReducedMotion = useReducedMotion();
+  const { reduceMotion } = useA11yPrefs();
+  const shouldReduceMotion = systemReducedMotion || reduceMotion;
   const unusualPreview = getUnusualArtifacts().slice(0, 3);
 
   const fadeProps = shouldReduceMotion
@@ -39,7 +43,8 @@ export function HomeClient() {
       <section className="relative overflow-hidden bg-[#101827]">
         <ImagePlaceholder
           imageId="HERO-01"
-          showPortal
+          preload
+          textScrim
           className="min-h-[640px] lg:min-h-[820px]"
         >
           <div
@@ -109,6 +114,8 @@ export function HomeClient() {
           </Container>
         </ImagePlaceholder>
       </section>
+
+      <TimePressesSection />
 
       {/* INTRODUCTION — Warm Ivory (#F3F0E8) */}
       <section
@@ -404,6 +411,8 @@ export function HomeClient() {
           </div>
         </Container>
       </section>
+
+      <AtelierInvite />
 
       {/* CLOSING MESSAGE — Deep Space (#101827) */}
       <section className="bg-[#101827] py-16 text-center text-white lg:py-24">

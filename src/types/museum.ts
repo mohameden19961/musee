@@ -7,6 +7,14 @@ export type BilingualText = {
 
 export type AchievementType = "historical" | "fictional";
 
+/** Who or what made the achievement happen (from the 2026 challenge brief). */
+export type InnovationOrigin =
+  | "visionary" // savants un peu fous
+  | "inventor" // inventeurs & concours Lépine
+  | "collective" // collectifs passionnés
+  | "team" // équipes engagées
+  | "serendipity"; // hasards heureux
+
 export type ExhibitionMode = "permanent" | "ephemeral";
 
 export type CategorySlug =
@@ -31,6 +39,7 @@ export type Artifact = {
   category: CategorySlug;
   categoryLabel: BilingualText;
   type: AchievementType;
+  origin: InnovationOrigin;
   exhibitionSlug: string;
   imageId: string;
   shortDescription: BilingualText;

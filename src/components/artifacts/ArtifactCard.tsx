@@ -6,6 +6,8 @@ import { ArrowRight } from "lucide-react";
 import { useMuseum } from "@/components/providers/MuseumProvider";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { ClassificationBadge } from "@/components/ui/Badge";
+import { MemoryChip, useIsFading } from "@/components/experience/Memory";
+import { OriginBadge } from "@/components/experience/OriginBadge";
 import { cn } from "@/lib/utils";
 import type { Artifact } from "@/types/museum";
 
@@ -26,6 +28,7 @@ export function ArtifactCard({
     : String(artifact.year);
 
   const isDark = surface === "dark";
+  const fading = useIsFading(artifact);
 
   return (
     <Link
@@ -42,9 +45,14 @@ export function ArtifactCard({
         <ImagePlaceholder
           imageId={artifact.imageId}
           className="h-[220px] w-full sm:h-[240px]"
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          fading={fading}
         />
         <div className="absolute left-4 top-4 z-10">
           <ClassificationBadge type={artifact.type} />
+        </div>
+        <div className="absolute bottom-3 left-4 z-10">
+          <MemoryChip artifact={artifact} />
         </div>
       </div>
 
@@ -66,6 +74,11 @@ export function ArtifactCard({
           >
             {yearLabel} · {artifact.categoryLabel[locale]}
           </p>
+          <OriginBadge
+            origin={artifact.origin}
+            surface={surface}
+            className="mt-1.5 text-[12px]"
+          />
           {showDescription && (
             <p
               className={cn(

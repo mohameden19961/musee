@@ -7,6 +7,8 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { useMuseum } from "@/components/providers/MuseumProvider";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/layout/Container";
+import { AccessibilityPanel } from "@/components/experience/AccessibilityPanel";
+import { MemoryGauge } from "@/components/experience/Memory";
 
 export function MuseumLogo({ lightText = true }: { lightText?: boolean }) {
   return (
@@ -98,6 +100,10 @@ export function Header({ tone = "dark", transparent = false }: HeaderProps) {
       href: "/passport",
       label: { fr: "Quiz & Passeport visiteur", en: "Quiz & Visitor Passport" },
     },
+    {
+      href: "/atelier",
+      label: { fr: "Atelier des Nuitudiants", en: "Nuitudiants’ Workshop" },
+    },
   ];
 
   const isActive = (href: string) => {
@@ -163,7 +169,9 @@ export function Header({ tone = "dark", transparent = false }: HeaderProps) {
         </nav>
 
         {/* Desktop right controls */}
-        <div className="hidden items-center gap-5 lg:flex">
+        <div className="hidden items-center gap-3 lg:flex xl:gap-4">
+          <MemoryGauge tone={tone} />
+          <AccessibilityPanel tone={tone} />
           <div className="relative" ref={langRef}>
             <button
               type="button"
@@ -228,7 +236,7 @@ export function Header({ tone = "dark", transparent = false }: HeaderProps) {
 
           <Link
             href="/explorer"
-            className="inline-flex min-h-[44px] min-w-[140px] items-center justify-center rounded-[2px] bg-[#D9B66F] px-6 text-[13px] font-bold uppercase tracking-[0.11em] text-[#101827] transition-colors hover:bg-[#e3c68a]"
+            className="hidden min-h-[44px] min-w-[140px] items-center justify-center rounded-[2px] bg-[#D9B66F] xl:inline-flex px-6 text-[13px] font-bold uppercase tracking-[0.11em] text-[#101827] transition-colors hover:bg-[#e3c68a]"
           >
             {locale === "fr" ? "ENTRER" : "ENTER"}
           </Link>
@@ -236,6 +244,7 @@ export function Header({ tone = "dark", transparent = false }: HeaderProps) {
 
         {/* Tablet & Mobile hamburger + compact language toggle (< 1024px) */}
         <div className="flex items-center gap-2 lg:hidden">
+          <AccessibilityPanel tone={tone} />
           <button
             type="button"
             onClick={() => setLocale(locale === "fr" ? "en" : "fr")}
@@ -274,6 +283,9 @@ export function Header({ tone = "dark", transparent = false }: HeaderProps) {
       {/* Slide-down Drawer for Mobile/Tablet */}
       {drawerOpen && (
         <div className="border-t border-[#27364B] bg-[#0A101B] px-5 py-6 text-white lg:hidden">
+          <div className="mb-4">
+            <MemoryGauge />
+          </div>
           <nav
             aria-label={locale === "fr" ? "Menu mobile" : "Mobile menu"}
             className="flex flex-col gap-1"

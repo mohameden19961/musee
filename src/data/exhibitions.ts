@@ -139,6 +139,8 @@ export const EXHIBITIONS: Exhibition[] = [
       "solar-desalination",
       "green-city",
       "solar-lamp-tree",
+      "plastic-eating-bacteria",
+      "fog-catcher-bottle",
     ],
   },
   {
@@ -211,6 +213,7 @@ export const EXHIBITIONS: Exhibition[] = [
       "great-green-wall",
       "chinguetti-manuscripts",
       "lost-languages-library",
+      "nuit-de-l-info",
     ],
   },
 ];

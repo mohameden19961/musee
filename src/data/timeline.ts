@@ -53,7 +53,22 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
       en: "The touchscreen pocket computer democratizes mobile Web and apps.",
     },
     artifactSlug: "iphone-smartphone-2007",
-    imageId: "ROOM-01",
+    imageId: "ART-SMARTPHONE",
+  },
+  {
+    id: "tm-2007-nuit-info",
+    year: 2007,
+    periodId: "p1",
+    category: "humanity",
+    categoryLabel: { fr: "Humanité", en: "Humanity" },
+    type: "historical",
+    title: { fr: "Première Nuit de l’Info", en: "First Nuit de l’Info" },
+    summary: {
+      fr: "Des étudiants codent ensemble du coucher au lever du soleil : la tradition commence.",
+      en: "Students code together from sunset to sunrise: the tradition begins.",
+    },
+    artifactSlug: "nuit-de-l-info",
+    imageId: "ART-NUIT-INFO",
   },
   {
     id: "tm-2007-ggw",
@@ -98,7 +113,7 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
       en: "Solar-powered root-zone drip irrigation for arid farming.",
     },
     artifactSlug: "solar-micro-irrigation",
-    imageId: "ROOM-05",
+    imageId: "ART-MICRO-IRRIGATION",
   },
   {
     id: "tm-2014-genome",
@@ -113,7 +128,7 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
       en: "Human genome sequencing drops below the $1,000 milestone.",
     },
     artifactSlug: "accessible-genome-sequencing",
-    imageId: "ROOM-02",
+    imageId: "ART-GENOME",
   },
   {
     id: "tm-2015-solar",
@@ -143,7 +158,22 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
       en: "First successful vertical landing of an orbital-class rocket booster.",
     },
     artifactSlug: "reusable-orbital-rockets",
-    imageId: "ROOM-03",
+    imageId: "ART-ROCKETS",
+  },
+  {
+    id: "tm-2016-petase",
+    year: 2016,
+    periodId: "p2",
+    category: "environment",
+    categoryLabel: { fr: "Climat", en: "Climate" },
+    type: "historical",
+    title: { fr: "Une bactérie mange le plastique", en: "A bacterium eats plastic" },
+    summary: {
+      fr: "Hasard heureux : près d’un site de recyclage japonais, on découvre une bactérie qui décompose le PET.",
+      en: "Happy accident: near a Japanese recycling site, a bacterium that breaks down PET is found.",
+    },
+    artifactSlug: "plastic-eating-bacteria",
+    imageId: "ART-PETASE",
   },
   {
     id: "tm-2018-chinguetti",
@@ -173,7 +203,7 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
       en: "Global rollout of vaccines built on the mRNA biological platform.",
     },
     artifactSlug: "mrna-vaccines",
-    imageId: "ROOM-02",
+    imageId: "ART-MRNA",
   },
   {
     id: "tm-2021-jwst",
@@ -188,7 +218,7 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
       en: "Launch of the infrared observatory revealing the cosmic dawn.",
     },
     artifactSlug: "jwst-telescope",
-    imageId: "ROOM-03",
+    imageId: "ART-JWST",
   },
   {
     id: "tm-2022-genai",
@@ -203,7 +233,7 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
       en: "Large language models enter everyday research and creativity.",
     },
     artifactSlug: "generative-ai",
-    imageId: "ROOM-01",
+    imageId: "ART-GEN-AI",
   },
   {
     id: "tm-2023-crispr",
@@ -218,7 +248,7 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
       en: "Clinical approval of gene editing to treat sickle cell disease.",
     },
     artifactSlug: "crispr-therapies",
-    imageId: "ROOM-02",
+    imageId: "ART-CRISPR",
   },
   {
     id: "tm-2024-recycling",
@@ -249,7 +279,7 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
       en: "Closed-loop research outpost at the lunar south pole.",
     },
     artifactSlug: "lunar-gateway",
-    imageId: "ROOM-03",
+    imageId: "ART-GATEWAY",
   },
   {
     id: "tm-2030-robots",
@@ -264,7 +294,7 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
       en: "Soft-touch robotic assistants supporting independent living.",
     },
     artifactSlug: "assistive-robots",
-    imageId: "ROOM-01",
+    imageId: "ART-ROBOTS",
   },
   {
     id: "tm-2030-desal",
@@ -294,7 +324,7 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
       en: "Offline multilingual solar tutor supporting rural classrooms.",
     },
     artifactSlug: "universal-teacher",
-    imageId: "ROOM-01",
+    imageId: "ART-TEACHER",
   },
   {
     id: "tm-2034-translator",

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft, Sparkles, Landmark } from "lucide-react";
 import { useMuseum } from "@/components/providers/MuseumProvider";
@@ -12,6 +12,11 @@ import { Container } from "@/components/layout/Container";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ClassificationBadge } from "@/components/ui/Badge";
+import { MemoryChip } from "@/components/experience/Memory";
+import { OriginBadge } from "@/components/experience/OriginBadge";
+import { ReadAloudButton } from "@/components/experience/ReadAloudButton";
+import { FUTURE_MEMORY_SLUGS, reviveMemory, useRevivedMemories } from "@/lib/memories";
+import { getOrigin } from "@/lib/constants";
 import type { Artifact } from "@/types/museum";
 
 export function ArtifactDetailsClient({ artifact }: { artifact: Artifact }) {
@@ -25,6 +30,29 @@ export function ArtifactDetailsClient({ artifact }: { artifact: Artifact }) {
     ? artifact.yearDisplay[locale]
     : String(artifact.year);
   const isFictional = artifact.type === "fictional";
+  const revived = useRevivedMemories();
+  const revivedCount = revived.filter((s) => FUTURE_MEMORY_SLUGS.includes(s)).length;
+  const origin = getOrigin(artifact.origin);
+
+  // Opening an imagined exhibit brings its memory back from the future.
+  useEffect(() => {
+    if (artifact.type === "fictional") reviveMemory(artifact.slug);
+  }, [artifact.slug, artifact.type]);
+
+  const spokenLabel = [
+    artifact.name[locale],
+    yearLabel,
+    artifact.subtitle[locale],
+    `${locale === "fr" ? "Contexte" : "Context"}. ${artifact.context[locale]}`,
+    `${locale === "fr" ? "Problème" : "The challenge"}. ${artifact.problem[locale]}`,
+    `${locale === "fr" ? "Innovation" : "Innovation"}. ${artifact.innovation[locale]}`,
+    `${locale === "fr" ? "Impact" : "Impact"}. ${artifact.impact[locale]}`,
+    isFictional
+      ? locale === "fr"
+        ? "Cet objet est une invention imaginée."
+        : "This exhibit is an imagined invention."
+      : "",
+  ].join(". ");
 
   return (
     <div className="flex min-h-screen flex-col bg-[#101827] text-white">
@@ -61,6 +89,9 @@ export function ArtifactDetailsClient({ artifact }: { artifact: Artifact }) {
                   <div className="absolute left-5 top-5 z-10">
                     <ClassificationBadge type={artifact.type} withTooltip />
                   </div>
+                  <div className="absolute bottom-5 left-5 z-10">
+                    <MemoryChip artifact={artifact} />
+                  </div>
                 </div>
               </div>
 
@@ -86,8 +117,29 @@ export function ArtifactDetailsClient({ artifact }: { artifact: Artifact }) {
                   {artifact.subtitle[locale]}
                 </p>
 
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <ReadAloudButton text={spokenLabel} />
+                </div>
+
+                {isFictional && (
+                  <p
+                    role="status"
+                    className="mt-5 flex items-start gap-2 rounded-[4px] border border-[#8EDCE8]/50 bg-[#8EDCE8]/10 p-3 text-[14px] text-[#8EDCE8]"
+                  >
+                    <Sparkles className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>
+                      {locale === "fr"
+                        ? `Souvenir du futur ravivé ! Vous en avez sauvé ${revivedCount} sur ${FUTURE_MEMORY_SLUGS.length} avant qu’ils ne s’effacent.`
+                        : `Memory of the future revived! You have saved ${revivedCount} of ${FUTURE_MEMORY_SLUGS.length} before they fade away.`}{" "}
+                      <Link href="/passport#souvenirs" className="font-semibold underline underline-offset-2">
+                        {locale === "fr" ? "Voir mon carnet" : "See my journal"}
+                      </Link>
+                    </span>
+                  </p>
+                )}
+
                 {/* Metadata Grid: Year / Category / Type */}
-                <div className="mt-8 grid grid-cols-3 gap-4 border-b border-[#4A5A72] pb-6">
+                <div className="mt-8 grid grid-cols-2 gap-4 border-b border-[#4A5A72] pb-6 sm:grid-cols-4">
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
                       {locale === "fr" ? "ANNÉE" : "YEAR"}
@@ -116,6 +168,17 @@ export function ArtifactDetailsClient({ artifact }: { artifact: Artifact }) {
                         : locale === "fr"
                         ? "Historique"
                         : "Historical"}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
+                      {locale === "fr" ? "ORIGINE" : "ORIGIN"}
+                    </p>
+                    <p className="mt-1.5" title={origin.description[locale]}>
+                      <OriginBadge
+                        origin={artifact.origin}
+                        className="text-[16px] font-semibold text-white"
+                      />
                     </p>
                   </div>
                 </div>
@@ -224,6 +287,8 @@ export function ArtifactDetailsClient({ artifact }: { artifact: Artifact }) {
                     <div className="relative overflow-hidden rounded-[4px]">
                       <ImagePlaceholder
                         imageId={rel.imageId}
+                        fading={rel.type === "fictional" && !revived.includes(rel.slug)}
+                        sizes="(min-width: 1024px) 33vw, 100vw"
                         className="h-[200px] w-full transition-transform duration-300 group-hover:scale-[1.02]"
                       />
                       <div className="absolute left-3.5 top-3.5 z-10">

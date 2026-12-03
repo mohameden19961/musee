@@ -67,3 +67,75 @@ h4,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   « Vos souvenirs du futur commencent déjà à s'effacer »
+   --memory-fade (0 → 1) is set on <html> by ExperienceEffects.
+   Only pictures fade; text keeps full contrast.
+------------------------------------------------------------------- */
+.memory-fading .memory-picture {
+  filter: grayscale(calc(var(--memory-fade, 0) * 95%))
+    sepia(calc(var(--memory-fade, 0) * 25%))
+    blur(calc(var(--memory-fade, 0) * 1.5px));
+  opacity: calc(1 - var(--memory-fade, 0) * 0.6);
+  transition: filter 3s ease, opacity 3s ease;
+}
+
+.a11y-no-fade .memory-fading .memory-picture {
+  filter: none;
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------
+   Visitor accessibility preferences (AccessibilityPanel)
+------------------------------------------------------------------- */
+.a11y-text-1 body {
+  zoom: 1.15;
+}
+.a11y-text-2 body {
+  zoom: 1.3;
+}
+
+.a11y-readable body {
+  letter-spacing: 0.035em;
+  word-spacing: 0.14em;
+}
+.a11y-readable p,
+.a11y-readable li,
+.a11y-readable dd {
+  line-height: 1.9 !important;
+  text-align: left !important;
+}
+
+.a11y-contrast [class*="text-[#B8C0CC]"],
+.a11y-contrast [class*="text-[#8791A0]"],
+.a11y-contrast [class*="text-[#DDE3EA]"] {
+  color: #ffffff !important;
+}
+.a11y-contrast [class*="text-[#44505F]"] {
+  color: #101827 !important;
+}
+.a11y-contrast [class*="border-[#27364B]"],
+.a11y-contrast [class*="border-[#4A5A72]"] {
+  border-color: #b8c0cc !important;
+}
+.a11y-contrast main a:not([class*="bg-["]),
+.a11y-contrast footer a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.a11y-contrast :focus-visible {
+  outline-width: 4px;
+  outline-color: #ffffff;
+}
+
+.a11y-reduce-motion {
+  scroll-behavior: auto;
+}
+.a11y-reduce-motion *,
+.a11y-reduce-motion *::before,
+.a11y-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

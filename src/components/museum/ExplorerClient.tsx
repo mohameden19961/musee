@@ -6,7 +6,8 @@ import { ArrowRight } from "lucide-react";
 import { useMuseum } from "@/components/providers/MuseumProvider";
 import { ALL_EXHIBITIONS, EXHIBITIONS } from "@/data/exhibitions";
 import { ARTIFACTS } from "@/data/artifacts";
-import { CATEGORIES } from "@/lib/constants";
+import { CATEGORIES, ORIGINS } from "@/lib/constants";
+import { ORIGIN_ICONS } from "@/components/experience/OriginBadge";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/layout/Container";
@@ -15,7 +16,7 @@ import { ExhibitionCard } from "@/components/museum/ExhibitionCard";
 import { ArtifactCard } from "@/components/artifacts/ArtifactCard";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import type { CategorySlug } from "@/types/museum";
+import type { CategorySlug, InnovationOrigin } from "@/types/museum";
 
 type TypeFilter = "all" | "permanent" | "ephemeral" | "unusual";
 
@@ -24,11 +25,13 @@ export function ExplorerClient() {
   const [query, setQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<"all" | CategorySlug>("all");
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("all");
+  const [originFilter, setOriginFilter] = useState<"all" | InnovationOrigin>("all");
 
   const normalizedQuery = query.trim().toLowerCase();
 
   const filteredExhibitions = useMemo(() => {
-    if (typeFilter === "unusual") return [];
+    // Origins describe individual achievements, not rooms.
+    if (typeFilter === "unusual" || originFilter !== "all") return [];
     const baseList = normalizedQuery || categoryFilter !== "all" || typeFilter === "ephemeral"
       ? ALL_EXHIBITIONS
       : EXHIBITIONS;
@@ -70,12 +73,13 @@ export function ExplorerClient() {
 
       return haystack.includes(normalizedQuery) || hasMatchingArtifact;
     });
-  }, [categoryFilter, typeFilter, normalizedQuery]);
+  }, [categoryFilter, typeFilter, originFilter, normalizedQuery]);
 
   const matchingArtifacts = useMemo(() => {
-    if (!normalizedQuery && typeFilter !== "unusual") return [];
+    if (!normalizedQuery && typeFilter !== "unusual" && originFilter === "all") return [];
     return ARTIFACTS.filter((art) => {
       if (typeFilter === "unusual" && !art.isUnusual) return false;
+      if (originFilter !== "all" && art.origin !== originFilter) return false;
       if (categoryFilter !== "all" && art.category !== categoryFilter) {
         return false;
       }
@@ -93,12 +97,13 @@ export function ExplorerClient() {
         .toLowerCase();
       return haystack.includes(normalizedQuery);
     });
-  }, [categoryFilter, typeFilter, normalizedQuery]);
+  }, [categoryFilter, typeFilter, originFilter, normalizedQuery]);
 
   const resetFilters = () => {
     setQuery("");
     setCategoryFilter("all");
     setTypeFilter("all");
+    setOriginFilter("all");
   };
 
   const hasResults =
@@ -219,6 +224,57 @@ export function ExplorerClient() {
                 );
               })}
             </div>
+
+            {/* Who made it happen? — origins named in the 2026 brief */}
+            <div
+              role="group"
+              aria-label={locale === "fr" ? "Filtrer par origine" : "Filter by origin"}
+              className="flex flex-wrap items-center gap-3"
+            >
+              <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#D9B66F]">
+                {locale === "fr" ? "QUI L’A RENDU POSSIBLE ?" : "WHO MADE IT HAPPEN?"}
+              </span>
+              <button
+                type="button"
+                onClick={() => setOriginFilter("all")}
+                aria-pressed={originFilter === "all"}
+                className={cn(
+                  "min-h-[44px] rounded-full px-5 text-[13px] transition-colors cursor-pointer sm:min-h-[38px]",
+                  originFilter === "all"
+                    ? "bg-[#8EDCE8] font-bold text-[#101827]"
+                    : "border border-[#8791A0] text-white hover:border-[#8EDCE8]"
+                )}
+              >
+                {locale === "fr" ? "Tous" : "All"}
+              </button>
+              {ORIGINS.map((o) => {
+                const active = originFilter === o.slug;
+                const Icon = ORIGIN_ICONS[o.slug];
+                return (
+                  <button
+                    key={o.slug}
+                    type="button"
+                    onClick={() => setOriginFilter(active ? "all" : o.slug)}
+                    aria-pressed={active}
+                    title={o.description[locale]}
+                    className={cn(
+                      "inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-[13px] transition-colors cursor-pointer sm:min-h-[38px]",
+                      active
+                        ? "bg-[#8EDCE8] font-bold text-[#101827]"
+                        : "border border-[#8791A0] text-white hover:border-[#8EDCE8]"
+                    )}
+                  >
+                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                    {o.label[locale]}
+                  </button>
+                );
+              })}
+            </div>
+            {originFilter !== "all" && (
+              <p className="text-[14px] text-[#DDE3EA]" aria-live="polite">
+                {ORIGINS.find((o) => o.slug === originFilter)?.description[locale]}
+              </p>
+            )}
           </div>
 
           {/* Results Grid or Empty State */}

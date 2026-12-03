@@ -3,6 +3,7 @@ import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import { MuseumProvider } from "@/components/providers/MuseumProvider";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
+import { ExperienceEffects } from "@/components/experience/ExperienceEffects";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -53,6 +54,7 @@ export default function RootLayout({
           Aller au contenu principal / Skip to main content
         </a>
         <MuseumProvider>
+          <ExperienceEffects />
           <div className="flex min-h-screen flex-col">
             <div id="main-content" className="flex-1">
               {children}

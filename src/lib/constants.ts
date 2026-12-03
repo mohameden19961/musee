@@ -1,4 +1,4 @@
-import type { BilingualText, CategorySlug } from "@/types/museum";
+import type { BilingualText, CategorySlug, InnovationOrigin } from "@/types/museum";
 
 export const SITE_META = {
   name: "HUMANITY 2046",
@@ -71,3 +71,55 @@ export const CLASSIFICATION_LABELS = {
     en: "⏱ EPHEMERAL",
   },
 } as const;
+
+/** Who made it happen — the five kinds of achievers named in the 2026 brief. */
+export const ORIGINS: {
+  slug: InnovationOrigin;
+  label: BilingualText;
+  description: BilingualText;
+}[] = [
+  {
+    slug: "visionary",
+    label: { fr: "Savants un peu fous", en: "Slightly mad scientists" },
+    description: {
+      fr: "Des chercheuses et chercheurs qui ont cru à une idée des années avant tout le monde.",
+      en: "Researchers who believed in an idea years before anyone else did.",
+    },
+  },
+  {
+    slug: "inventor",
+    label: { fr: "Inventeurs & concours Lépine", en: "Inventors & Lépine contest" },
+    description: {
+      fr: "Des bricoleurs de génie qui transforment un problème du quotidien en objet simple.",
+      en: "Ingenious tinkerers who turn an everyday problem into a simple object.",
+    },
+  },
+  {
+    slug: "collective",
+    label: { fr: "Collectifs passionnés", en: "Passionate collectives" },
+    description: {
+      fr: "Des communautés, des pays ou des milliers de bénévoles qui avancent ensemble.",
+      en: "Communities, countries or thousands of volunteers moving forward together.",
+    },
+  },
+  {
+    slug: "team",
+    label: { fr: "Équipes engagées", en: "Committed teams" },
+    description: {
+      fr: "Des équipes d’ingénieurs, de soignants ou de techniciens tenaces.",
+      en: "Persistent teams of engineers, carers or technicians.",
+    },
+  },
+  {
+    slug: "serendipity",
+    label: { fr: "Hasards heureux", en: "Happy accidents" },
+    description: {
+      fr: "Des découvertes faites par surprise, en cherchant tout autre chose.",
+      en: "Discoveries made by surprise, while looking for something else entirely.",
+    },
+  },
+];
+
+export function getOrigin(slug: InnovationOrigin) {
+  return ORIGINS.find((o) => o.slug === slug) ?? ORIGINS[0];
+}

@@ -16,6 +16,7 @@ export function Footer() {
     { href: "/guided-tour", label: { fr: "Visite guidée", en: "Guided Tour" } },
     { href: "/unusual", label: { fr: "Collection insolite", en: "Unusual Collection" } },
     { href: "/passport", label: { fr: "Quiz & Passeport", en: "Quiz & Passport" } },
+    { href: "/atelier", label: { fr: "Atelier des Nuitudiants", en: "Nuitudiants’ Workshop" } },
     { href: "/about#accessibility", label: { fr: "Accessibilité", en: "Accessibility" } },
   ];
 
