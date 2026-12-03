@@ -7,6 +7,9 @@
  * ImagePlaceholder affiche la photo si elle y figure, sinon l'illustration
  * SVG de public/images/illustrations/.
  *
+ * Écrit aussi public/precache.json (illustrations, icônes, photos) que le
+ * service worker met en cache pour la visite hors connexion.
+ *
  * Lancé automatiquement avant `npm run dev` et `npm run build`.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -33,4 +36,19 @@ export const AVAILABLE_PHOTOS: ReadonlySet<string> = new Set<string>(${JSON.stri
 mkdirSync(OUT_DIR, { recursive: true });
 const previous = existsSync(OUT) ? readFileSync(OUT, "utf8") : "";
 if (previous !== content) writeFileSync(OUT, content);
+
+// Offline support: the service worker (public/sw.js) precaches these files.
+const listDir = (dir, prefix) =>
+  existsSync(dir)
+    ? readdirSync(dir, { withFileTypes: true })
+        .filter((e) => e.isFile() && /\.(svg|png|webp|avif|jpe?g)$/i.test(e.name))
+        .map((e) => `${prefix}/${e.name}`)
+    : [];
+const precache = [
+  ...listDir(join(IMAGES, "illustrations"), "/images/illustrations"),
+  ...listDir(join(ROOT, "public", "icons"), "/icons"),
+  ...photos,
+].sort();
+writeFileSync(join(ROOT, "public", "precache.json"), `${JSON.stringify(precache, null, 2)}\n`);
+
 console.log(`sync-images : ${photos.length} photo(s) détectée(s) dans public/images/`);

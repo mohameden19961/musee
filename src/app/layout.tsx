@@ -1,9 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import { MuseumProvider } from "@/components/providers/MuseumProvider";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
 import { ExperienceEffects } from "@/components/experience/ExperienceEffects";
+import { MuseumGuide } from "@/components/experience/MuseumGuide";
+import { ServiceWorkerRegistration } from "@/components/experience/ServiceWorkerRegistration";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -19,7 +21,16 @@ const inter = Inter({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#101827",
+};
+
 export const metadata: Metadata = {
+  applicationName: "HUMANITY 2046",
+  icons: {
+    icon: "/icons/icon.svg",
+    apple: "/icons/icon-192.png",
+  },
   title: {
     default: "HUMANITY 2046 — The Museum of Human Achievements",
     template: "%s | HUMANITY 2046",
@@ -61,6 +72,8 @@ export default function RootLayout({
             </div>
           </div>
           <MobileNavigation />
+          <MuseumGuide />
+          <ServiceWorkerRegistration />
         </MuseumProvider>
       </body>
     </html>

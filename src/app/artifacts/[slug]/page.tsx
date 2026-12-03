@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/ui/PageSkeleton";
 import { notFound } from "next/navigation";
 import { ARTIFACTS, getArtifactBySlug } from "@/data/artifacts";
 import { ArtifactDetailsClient } from "@/components/artifacts/ArtifactDetailsClient";
@@ -25,11 +27,20 @@ export async function generateMetadata({
   };
 }
 
-export default async function ArtifactDetailPage({
+export default function ArtifactDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  // URL data is read inside Suspense so the shared App Shell stays instant.
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <Content params={params} />
+    </Suspense>
+  );
+}
+
+async function Content({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const artifact = getArtifactBySlug(slug);
   if (!artifact) {

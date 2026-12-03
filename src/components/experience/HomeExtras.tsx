@@ -1,12 +1,15 @@
 "use client";
 
-import React from "react";
+import React, { useSyncExternalStore } from "react";
 import Link from "next/link";
-import { ArrowRight, Hourglass, PenLine } from "lucide-react";
+import { ArrowRight, CalendarClock, Hourglass, PenLine } from "lucide-react";
 import { useMuseum } from "@/components/providers/MuseumProvider";
 import { ARTIFACTS } from "@/data/artifacts";
 import { FUTURE_MEMORY_SLUGS, FADE_MINUTES, useRevivedMemories } from "@/lib/memories";
 import { Container } from "@/components/layout/Container";
+import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
+import { ClassificationBadge } from "@/components/ui/Badge";
+import { OriginBadge } from "@/components/experience/OriginBadge";
 
 /** "Le temps presse" — introduces the fading-memories mechanic on the homepage. */
 export function TimePressesSection() {
@@ -117,6 +120,99 @@ export function AtelierInvite() {
           <PenLine className="h-4 w-4" aria-hidden="true" />
           {fr ? "Proposer mon invention" : "Propose my invention"}
         </Link>
+      </Container>
+    </section>
+  );
+}
+
+/* ---------------- Objet du jour ---------------- */
+
+function subscribeClock(callback: () => void) {
+  const id = window.setInterval(callback, 1000);
+  return () => window.clearInterval(id);
+}
+const nowSeconds = () => Math.floor(Date.now() / 1000);
+
+function pad(n: number) {
+  return String(n).padStart(2, "0");
+}
+
+/**
+ * A truly ephemeral exhibition: one exhibit per day, chosen from the local date,
+ * replaced at midnight. Rendered only on the client (it depends on the visitor's clock).
+ */
+export function DailyExhibit() {
+  const { locale } = useMuseum();
+  const fr = locale === "fr";
+  const seconds = useSyncExternalStore(subscribeClock, nowSeconds, () => 0);
+
+  if (!seconds) {
+    return <div className="h-[420px] bg-[#101827]" aria-hidden="true" />;
+  }
+
+  const now = new Date(seconds * 1000);
+  const dayIndex = Math.floor(
+    Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000
+  );
+  // Stride through the collection so consecutive days jump between rooms.
+  const artifact = ARTIFACTS[(dayIndex * 7) % ARTIFACTS.length];
+  const midnight = new Date(now);
+  midnight.setHours(24, 0, 0, 0);
+  const left = Math.max(0, Math.floor((midnight.getTime() - now.getTime()) / 1000));
+  const h = Math.floor(left / 3600);
+  const m = Math.floor((left % 3600) / 60);
+  const sLeft = left % 60;
+
+  return (
+    <section aria-labelledby="daily-title" className="bg-[#101827] py-14 lg:py-20">
+      <Container className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div className="relative overflow-hidden rounded-[4px] border border-[#27364B] lg:col-span-6">
+          <ImagePlaceholder
+            imageId={artifact.imageId}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="h-[280px] w-full sm:h-[360px]"
+          />
+          <div className="absolute left-4 top-4 z-10">
+            <ClassificationBadge type={artifact.type} />
+          </div>
+        </div>
+        <div className="lg:col-span-6">
+          <p className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.2em] text-[#D9B66F]">
+            <CalendarClock className="h-4 w-4" aria-hidden="true" />
+            {fr ? "Exposition éphémère · L’objet du jour" : "Ephemeral exhibition · Exhibit of the day"}
+          </p>
+          <h2 id="daily-title" className="mt-3 font-heading text-[30px] font-semibold leading-[1.1] tracking-[-0.02em] text-white sm:text-[40px]">
+            {artifact.name[locale]}
+          </h2>
+          <p className="mt-2 text-[14px] font-semibold text-[#D9B66F]">
+            {artifact.year} · {artifact.categoryLabel[locale]}
+          </p>
+          <OriginBadge origin={artifact.origin} className="mt-2" />
+          <p className="mt-4 text-[16px] leading-[1.65] text-[#DDE3EA]">{artifact.shortDescription[locale]}</p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-5">
+            <Link
+              href={`/artifacts/${artifact.slug}`}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-[2px] bg-[#D9B66F] px-6 text-[13px] font-bold uppercase tracking-[0.1em] text-[#101827] hover:bg-[#e3c68a]"
+            >
+              {fr ? "Voir l’objet" : "View exhibit"}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <p className="text-[14px] text-[#DDE3EA]">
+              {fr ? "Remplacé dans " : "Replaced in "}
+              <time
+                dateTime={`PT${h}H${m}M${sLeft}S`}
+                className="font-heading text-[18px] font-semibold tabular-nums text-white"
+                aria-hidden="true"
+              >
+                {pad(h)}:{pad(m)}:{pad(sLeft)}
+              </time>
+              <span className="sr-only">
+                {fr ? `${h} heures et ${m} minutes` : `${h} hours and ${m} minutes`}
+              </span>
+            </p>
+          </div>
+        </div>
       </Container>
     </section>
   );

@@ -106,4 +106,8 @@ docs/
 8. **Who made it happen?** — every artifact has an origin taken from the brief: slightly mad scientists, inventors & Lépine contest, passionate collectives, committed teams, happy accidents. Shown on each artifact and filterable in the Explorer.
 9. **Nuitudiants’ Workshop** (`/atelier`) — visitors propose their own invention for 2046 (prompt “sparks”, validation, wall of proposals). Stored only in the visitor’s browser.
 10. **Visitor accessibility panel** — text size (100/115/130 %), higher contrast, easier reading (dyslexia-friendly spacing), reduce motion, turn off fading; plus “Listen to the label” (speech synthesis) on every artifact.
-11. **WCAG 2.2 AA Accessibility** — Semantic landmarks, visible `#8EDCE8` focus rings, 44px+ touch targets, icon+text classification badges, and `prefers-reduced-motion` support.
+11. **The 2046 guide** (“Demander au guide”, on every page) — an offline assistant that answers questions by searching the collections: themes with synonyms (“eau”, “space”), years (“2030”), origins (“hasards heureux”), practical help (accessibility, tour, quiz, workshop) and “Surprise me”. Accent-insensitive, FR/EN, nothing leaves the browser. Source: `src/lib/guide.ts`.
+12. **Exhibit of the day** — a truly ephemeral exhibition on the homepage: one exhibit per day, with a countdown to its replacement at midnight.
+13. **Works offline (PWA)** — installable app (`src/app/manifest.ts`), service worker (`public/sw.js`) that precaches key pages, every illustration and icon (`public/precache.json`), keeps visited rooms available offline and falls back to `public/offline.html`. Registered in production only.
+14. **Themed 404** (“Ce souvenir s’est effacé”) and narration in the guided tour.
+15. **WCAG 2.2 AA Accessibility** — Semantic landmarks, visible `#8EDCE8` focus rings, 44px+ touch targets, icon+text classification badges, and `prefers-reduced-motion` support.

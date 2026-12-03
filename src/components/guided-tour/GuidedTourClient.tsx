@@ -15,6 +15,7 @@ import { GUIDED_TOUR_STEPS } from "@/data/guided-tour";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/layout/Container";
+import { ReadAloudButton } from "@/components/experience/ReadAloudButton";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { ClassificationBadge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -191,6 +192,14 @@ export function GuidedTourClient() {
                   <p className="mt-4 text-[16px] leading-[1.6] text-[#DDE3EA] sm:text-[17px]">
                     {currentStep.description[locale]}
                   </p>
+
+                  <div className="mt-5">
+                    {/* key: switching step stops the previous narration */}
+                    <ReadAloudButton
+                      key={`${currentStep.stepNumber}-${locale}`}
+                      text={`${currentStep.title[locale]}. ${currentStep.description[locale]}`}
+                    />
+                  </div>
 
                   <div className="mt-6">
                     <ClassificationBadge

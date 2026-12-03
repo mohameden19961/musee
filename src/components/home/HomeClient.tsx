@@ -19,7 +19,7 @@ import {
   ExhibitionModeBadge,
 } from "@/components/ui/Badge";
 import { ExhibitionCard } from "@/components/museum/ExhibitionCard";
-import { AtelierInvite, TimePressesSection } from "@/components/experience/HomeExtras";
+import { AtelierInvite, DailyExhibit, TimePressesSection } from "@/components/experience/HomeExtras";
 import { useA11yPrefs } from "@/lib/a11y-prefs";
 
 export function HomeClient() {
@@ -193,6 +193,8 @@ export function HomeClient() {
           </div>
         </Container>
       </section>
+
+      <DailyExhibit />
 
       {/* UNUSUAL COLLECTION PREVIEW — Deep Space (#101827) */}
       <section className="border-t border-[#27364B]/60 bg-[#101827] py-14 lg:py-20">
