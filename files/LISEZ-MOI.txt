@@ -1,0 +1,6 @@
+HUMANITY 2046 — maquettes SVG
+Figma : glisser-déposer chaque .svg sur le canvas (Fichier > Placer une image, ou Ctrl+V).
+Contenu : 00 fondations · 01–07 écrans desktop · 08 mobile · 09 collection insolite · 10 expositions permanentes/éphémères · 11 composants · 12 tablette · 13 salle Mauritanie · 14 quiz et passeport.
+Langues du site : français et anglais uniquement.
+Textes vectorisés en <text> : installez Space Grotesk et Inter pour un rendu fidèle.
+Les zones "IMAGE PLACEHOLDER" sont à remplacer par de vrais visuels.
