@@ -2,6 +2,8 @@
 
 ## Guide pour le jury · HUMANITY 2046 × Le Bluff du Croupier 2046
 
+**Équipe : CodePulse** · La Nuit de l’Info 2026
+
 > Thème du défi : **Ergonomie et accessibilité**. Ce guide répond aux cinq points demandés : où se trouve la fonctionnalité, quelle mécanique casino nous avons retenue, comment l’IA intervient, quelles références casino nous avons ajoutées et comment lancer le projet.
 
 ---
