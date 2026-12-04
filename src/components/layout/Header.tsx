@@ -108,6 +108,11 @@ export function Header({ tone = "dark", transparent = false }: HeaderProps) {
       href: "/croupier",
       label: { fr: "🎲 Le Bluff du Croupier", en: "🎲 The Croupier’s Bluff" },
     },
+    {
+      // Separate app (multi-zone): needs a full page load, see ZoneLink below
+      href: "/decathlon",
+      label: { fr: "Défi Decathlon : la fiche caméléon", en: "Decathlon challenge: chameleon product page" },
+    },
   ];
 
   const isActive = (href: string) => {
@@ -296,9 +301,11 @@ export function Header({ tone = "dark", transparent = false }: HeaderProps) {
                 <ul className="flex flex-col gap-1">
                   {group.items.map((item) => {
                     const active = pathname === item.href;
+                    // /decathlon is served by another app (multi-zone): use a plain <a>
+                    const ZoneLink = (item.href.startsWith("/decathlon") ? "a" : Link) as typeof Link;
                     return (
                       <li key={item.href}>
-                        <Link
+                        <ZoneLink
                           href={item.href}
                           aria-current={active ? "page" : undefined}
                           className={cn(
@@ -309,7 +316,7 @@ export function Header({ tone = "dark", transparent = false }: HeaderProps) {
                           )}
                         >
                           {item.label[locale]}
-                        </Link>
+                        </ZoneLink>
                       </li>
                     );
                   })}

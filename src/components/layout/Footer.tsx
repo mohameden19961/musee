@@ -18,6 +18,7 @@ export function Footer() {
     { href: "/passport", label: { fr: "Quiz & Passeport", en: "Quiz & Passport" } },
     { href: "/atelier", label: { fr: "Atelier des Nuitudiants", en: "Nuitudiants’ Workshop" } },
     { href: "/about#accessibility", label: { fr: "Accessibilité", en: "Accessibility" } },
+    { href: "/decathlon", label: { fr: "Défi Decathlon", en: "Decathlon challenge" } },
   ];
 
   return (
@@ -40,15 +41,19 @@ export function Footer() {
             aria-label={locale === "fr" ? "Liens du pied de page" : "Footer links"}
             className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 md:col-span-7 md:content-start"
           >
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="inline-flex min-h-[44px] items-center text-[14px] font-semibold text-white transition-colors hover:text-[#D9B66F]"
-              >
-                {link.label[locale]}
-              </Link>
-            ))}
+            {links.map((link) => {
+              // /decathlon is served by another app (multi-zone): use a plain <a>
+              const ZoneLink = (link.href.startsWith("/decathlon") ? "a" : Link) as typeof Link;
+              return (
+                <ZoneLink
+                  key={link.href}
+                  href={link.href}
+                  className="inline-flex min-h-[44px] items-center text-[14px] font-semibold text-white transition-colors hover:text-[#D9B66F]"
+                >
+                  {link.label[locale]}
+                </ZoneLink>
+              );
+            })}
           </nav>
         </div>
 

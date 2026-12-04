@@ -1,3 +1,5 @@
 .env*
 .next
 node_modules
+# Separate Vercel project (multi-zone), not part of the museum build
+decathlon-cameleon
