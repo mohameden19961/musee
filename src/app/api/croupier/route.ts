@@ -22,14 +22,14 @@ import { localRoundText, type PlayerProfile, type RoundSpec } from "@/lib/croupi
  */
 
 /**
- * Which language model voices the croupier, first match wins:
- * 1. GOOGLE_GENERATIVE_AI_API_KEY → Google Gemini (free tier from Google AI Studio);
- *    GEMINI_MODEL overrides the model id;
+ * Optional language model for the croupier's voice, first match wins:
+ * 1. GOOGLE_GENERATIVE_AI_API_KEY → Google Gemini (GEMINI_MODEL overrides the id);
  * 2. ANTHROPIC_API_KEY → Claude Haiku 5.5, Anthropic API;
- * 3. otherwise → Claude Haiku 5.5 through the Vercel AI Gateway.
- * Small, fast models: a card must be dealt in about a second.
+ * 3. AI_GATEWAY_API_KEY → Claude Haiku 5.5 through the Vercel AI Gateway.
+ * With none of them, the route answers 503 (ai_not_configured) at once and the
+ * browser keeps the local algorithmic croupier for the whole session.
  */
-function pickModel(): { model: LanguageModel; name: string } {
+function pickModel(): { model: LanguageModel; name: string } | null {
   if (process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
     const id = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
     return { model: google(id), name: `Google ${id}` };
@@ -37,10 +37,13 @@ function pickModel(): { model: LanguageModel; name: string } {
   if (process.env.ANTHROPIC_API_KEY) {
     return { model: anthropic("claude-haiku-5-5"), name: "Claude Haiku 5.5" };
   }
-  return { model: "anthropic/claude-haiku-5.5", name: "Claude Haiku 5.5" };
+  if (process.env.AI_GATEWAY_API_KEY) {
+    return { model: "anthropic/claude-haiku-5.5", name: "Claude Haiku 5.5" };
+  }
+  return null;
 }
 
-const { model, name: MODEL_NAME } = pickModel();
+const languageModel = pickModel();
 
 const ORIGIN_SLUGS = ORIGINS.map((o) => o.slug) as [string, ...string[]];
 
@@ -83,6 +86,9 @@ Style: elegant, playful casino croupier, warm and never mocking. Short sentences
 Never reveal in the claim whether it is true or a bluff. Use only the exhibit facts you are given; never invent statistics or real people.`;
 
 export async function POST(request: Request) {
+  if (!languageModel) return Response.json({ error: "ai_not_configured" }, { status: 503 });
+  const { model, name: MODEL_NAME } = languageModel;
+
   let body: z.infer<typeof requestSchema>;
   try {
     body = requestSchema.parse(await request.json());

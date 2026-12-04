@@ -50,30 +50,39 @@ Raccourcis clavier : `V` vrai · `B` bluff · `1` `2` `3` mise · `N` carte suiv
 - **Animations désactivées** si `prefers-reduced-motion` est actif ou si l’option « Réduire les animations » du panneau ♿ est cochée. La roulette navigue alors directement.
 - **Sons désactivés par défaut**, activables avec un bouton `aria-pressed`.
 - La page est **bilingue FR/EN**, compatible avec les réglages ♿ du musée (taille du texte, contraste, lecture facilitée) et propose des zones cliquables d’au moins 44 px.
-- **Transparence :** le croupier indique toujours qui parle (« IA Google Gemini » ou « règles locales »). Le panneau « Ce que le croupier sait de vous » rend le modèle de l’utilisateur visible.
+- **Transparence :** le croupier indique toujours qui parle (« IA algorithmique locale », ou le nom du modèle de langage s’il est activé). Le panneau « Ce que le croupier sait de vous » rend le modèle de l’utilisateur visible.
 
 ---
 
 ## 3. Comment intervient l’IA
 
-L’IA agit à deux niveaux. **La vérité ne dépend jamais du modèle de langage.**
+L’IA du croupier est **algorithmique** : elle tourne entièrement dans le navigateur, sans serveur, sans coût et **même hors-ligne**. Fichiers : `src/lib/croupier/probability.ts` (mathématiques) et `src/lib/croupier/engine.ts` (règles du jeu, fonctions pures).
 
-### a) Algorithme adaptatif (côté navigateur, sans réseau) : `src/lib/croupier/probability.ts`, `engine.ts`
+### a) Un modèle de l’utilisateur qui apprend à chaque réponse
 
-- **Modèle bayésien de l’utilisateur.** Pour chaque thème du musée (Tech, Santé, Espace, Climat, Agri, Humanité), le croupier tient une loi **Beta(α, β)** de la probabilité que le visiteur démasque le vrai, mise à jour à chaque réponse.
-- **Échantillonnage de Thompson**, l’algorithme du problème du **bandit manchot** (le nom anglais de la machine à sous), utilisé à l’envers. Le croupier ne cherche pas à gagner : il tire la prochaine carte **dans le thème où le visiteur a le plus à apprendre**, tout en continuant d’explorer les autres thèmes. Parmi les objets du thème, il favorise ceux dont le souvenir s’efface encore.
-- **Difficulté adaptative.** Selon le taux de réussite récent, le niveau 1 propose des bluffs qui franchissent la frontière 2026/2027 (repérables grâce aux badges), le niveau 2 des dates décalées de quelques années et de mauvaises origines, et le niveau 3 des bluffs subtils du même côté de la frontière ainsi que des détails d’innovation altérés.
-- **Lecture du style de jeu.** Le croupier mesure la part de réponses « Vrai ». Il repère ainsi un joueur **crédule** (≥ 75 %) ou **sceptique** (≤ 25 %) et adapte ses conseils en conséquence.
+- **Modèle bayésien :** pour chaque thème du musée (Tech, Santé, Espace, Climat, Agri, Humanité), le croupier tient une loi **Beta(α, β)**. Elle représente sa croyance sur la probabilité que le visiteur démasque le vrai, et elle est mise à jour après chaque réponse (α + 1 si juste, β + 1 si faux).
+- **Il apprend aussi le style de jeu :** il mesure la part de réponses « Vrai » sur les 10 dernières manches. Il repère ainsi un joueur **crédule** (≥ 75 %) ou **sceptique** (≤ 25 %) et adapte ses conseils (« une affirmation bien dite n’est pas une affirmation vraie »…).
+- **Il mesure la calibration :** chaque mise correspond à une confiance annoncée (1 jeton = 60 %, 2 = 75 %, 3 = 90 %). Le **score de Brier** et le tableau « annoncé / réel » montrent au visiteur si sa certitude est justifiée.
 
-### b) Modèle de langage : `src/app/api/croupier/route.ts`
+### b) Une décision : quelle carte distribuer ?
 
-- **Modèle : Google Gemini Flash-Lite** (offre gratuite de Google AI Studio), appelé avec l’**AI SDK de Vercel** (`generateText` + `Output.object` et un schéma **Zod**). Le fournisseur est interchangeable sans toucher au jeu : la fonction `pickModel()` accepte aussi Claude Haiku 5.5 (Anthropic) si une clé est fournie.
-- Le moteur décide d’abord, dans le navigateur, de l’objet, du type d’affirmation, du statut vrai ou bluff et de la valeur affirmée. Claude reçoit les **données du musée lues côté serveur** : le navigateur n’envoie qu’un identifiant d’objet, donc aucun texte libre du visiteur n’entre dans le prompt. Le modèle :
-  1. reformule l’affirmation avec la voix du croupier, **sans changer la valeur affirmée**. Une garde serveur vérifie que l’année reste celle du moteur ;
-  2. au niveau expert, **invente un bluff crédible** en altérant un seul détail de l’innovation ou de l’impact, que seul un modèle de langage sait faire de façon convaincante ;
-  3. explique la vérité et l’**indice** à repérer ;
-  4. écrit une **phrase personnalisée** à partir du profil du joueur (crédule, sceptique, série en cours, score de Brier).
-- **Dégradation élégante.** En cas d’absence de réseau, d’indisponibilité de l’IA, de délai dépassé (9 s) ou de sortie invalide, le navigateur bascule sur le **croupier local**, dont le moteur et les formulations sont écrits à la main. Le jeu reste complet, y compris **hors-ligne** grâce à la PWA : la page `/croupier` est pré-cachée par le service worker.
+- **Échantillonnage de Thompson**, l’algorithme de référence du problème du **bandit manchot** (le nom anglais de la machine à sous), utilisé à l’envers. Pour chaque thème, le croupier tire une valeur plausible du niveau du visiteur dans sa loi Beta. Il distribue la carte **dans le thème au tirage le plus bas**, c’est-à-dire là où le visiteur a le plus à apprendre. Les thèmes encore peu joués ont une forte incertitude : ils gardent donc une chance d’être explorés. C’est le compromis classique **exploration / exploitation**.
+- **Priorité aux souvenirs en danger :** dans le thème choisi, les objets ✦ dont l’image s’efface encore ont un poids double, car gagner sur eux les ravive dans tout le musée.
+
+### c) Une difficulté qui s’adapte
+
+Selon le taux de réussite récent :
+- **niveau 1 :** bluffs qui franchissent la frontière 2026/2027, repérables grâce aux badges du musée ;
+- **niveau 2 :** dates décalées de quelques années, fausse famille d’origine ;
+- **niveau 3 :** bluffs subtils (± 1 à 3 ans, du même côté de la frontière).
+
+### d) Une vérité garantie
+
+Toutes les affirmations sont construites à partir des **données du musée**, et chaque bluff modifie **une seule** valeur vérifiable. La correction et l’**indice** affichés après chaque manche sont donc toujours justes : l’IA ne peut pas « halluciner ».
+
+### e) Extension prévue : un modèle de langage, en option
+
+Le code contient aussi une route `src/app/api/croupier/route.ts` (AI SDK de Vercel, `generateText` + schéma **Zod**). Elle peut confier la reformulation des affirmations et l’invention de bluffs « experts » à un modèle de langage (Google Gemini ou Claude) dès qu’une clé est fournie (voir `.env.example`). **Le rendu fonctionne sans elle** : sans clé, la route répond immédiatement « non configurée » et le croupier algorithmique joue seul. L’interface indique toujours qui parle.
 
 ---
 
@@ -101,9 +110,8 @@ L’IA agit à deux niveaux. **La vérité ne dépend jamais du modèle de langa
 
 ```bash
 npm install
-# Optionnel, pour la voix IA du croupier (sinon, croupier local) :
-#   cp .env.example .env.local puis renseigner GOOGLE_GENERATIVE_AI_API_KEY
-#   (clé gratuite : https://aistudio.google.com/apikey)
+# Aucune clé nécessaire : l’IA du croupier est locale.
+# Optionnel : modèle de langage (voir .env.example).
 npm run dev        # http://localhost:3000/croupier
 ```
 
@@ -114,8 +122,8 @@ Contrôles qualité : `npm run lint`, `npx tsc --noEmit`, `npm run build`.
 | Fichier | Rôle |
 |---|---|
 | `src/lib/croupier/probability.ts` | Loi Beta, échantillonnage de Thompson, score de Brier |
-| `src/lib/croupier/engine.ts` | Règles du jeu (fonctions pures) : distribution, bluffs, mises, jackpot, profil joueur |
+| `src/lib/croupier/engine.ts` | IA du croupier et règles du jeu (fonctions pures) : distribution, bluffs, difficulté, mises, jackpot, profil joueur |
 | `src/lib/croupier/state.ts` | Persistance locale (`localStorage`) des jetons et du modèle |
 | `src/lib/croupier/sound.ts` | Sons Web Audio |
-| `src/app/api/croupier/route.ts` | Voix IA (Gemini, ou Claude en option), validation Zod, garde de vérité |
+| `src/app/api/croupier/route.ts` | Extension optionnelle : voix par modèle de langage (Gemini ou Claude), validation Zod, garde de vérité |
 | `src/components/croupier/*` | Table de jeu, panneau « ce que le croupier sait de vous », avatar, roulette, easter eggs, encart d’accueil |

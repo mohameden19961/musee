@@ -59,6 +59,9 @@ type Phase = "idle" | "dealing" | "betting" | "revealed";
 const MAX_AI_FAILURES = 2;
 const AI_TIMEOUT_MS = 10_000;
 
+/** The server has no language model configured: stop asking for this session. */
+class AiNotConfigured extends Error {}
+
 async function fetchAiText(
   spec: RoundSpec,
   locale: Locale,
@@ -71,7 +74,11 @@ async function fetchAiText(
       body: JSON.stringify({ spec, locale, profile }),
       signal: AbortSignal.timeout(AI_TIMEOUT_MS),
     });
-    if (!response.ok) return null;
+    if (!response.ok) {
+      const body = (await response.json().catch(() => null)) as { error?: string } | null;
+      if (body?.error === "ai_not_configured") throw new AiNotConfigured();
+      return null;
+    }
     const data = (await response.json()) as Partial<RoundText>;
     if (!data.claim || !data.explanation || !data.tell || !data.croupierLine) return null;
     return {
@@ -82,7 +89,8 @@ async function fetchAiText(
       source: "ai",
       model: typeof data.model === "string" ? data.model.slice(0, 60) : undefined,
     };
-  } catch {
+  } catch (error) {
+    if (error instanceof AiNotConfigured) throw error;
     return null;
   }
 }
@@ -140,8 +148,15 @@ export function CroupierClient() {
     const aiUsable = aiFailures.current < MAX_AI_FAILURES && navigator.onLine;
 
     let spec = dealRound(artifact, difficulty, aiUsable);
-    let text = aiUsable ? await fetchAiText(spec, locale, profile) : null;
-    if (aiUsable && !text) aiFailures.current += 1;
+    let text: RoundText | null = null;
+    if (aiUsable) {
+      try {
+        text = await fetchAiText(spec, locale, profile);
+        if (!text) aiFailures.current += 1;
+      } catch {
+        aiFailures.current = MAX_AI_FAILURES; // no model on the server: local croupier only
+      }
+    }
     if (!text && spec.kind === "fact") {
       // Only the AI can write "fact" bluffs: deal a data-based claim instead.
       spec = dealRound(artifact, difficulty, false);
@@ -266,7 +281,7 @@ export function CroupierClient() {
                       <Brain className="h-3.5 w-3.5" aria-hidden="true" />
                       {round.text.source === "ai"
                         ? fr ? `Voix du croupier : IA ${round.text.model ?? ""}` : `Croupier voice: ${round.text.model ?? ""} AI`
-                        : fr ? "Voix du croupier : règles locales (hors-ligne)" : "Croupier voice: local rules (offline)"}
+                        : fr ? "Croupier : IA algorithmique locale (modèle bayésien, sans serveur)" : "Croupier: local algorithmic AI (Bayesian model, no server)"}
                     </p>
                   )}
                 </div>
