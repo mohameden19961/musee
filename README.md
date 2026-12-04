@@ -122,7 +122,7 @@ docs/
 14. **Themed 404** (“Ce souvenir s’est effacé”) and narration in the guided tour.
 15. **WCAG 2.2 AA Accessibility** — Semantic landmarks, visible `#8EDCE8` focus rings, 44px+ touch targets, icon+text classification badges, and `prefers-reduced-motion` support.
 
-16. **Le Bluff du Croupier 2046** (`/croupier`, défi CGI) — an AI croupier makes a claim about an exhibit (date, origin, real vs imagined, a detail): truth or bluff? Bet 1–3 memory chips to state your certainty (no real money). An adaptive Bayesian model (Thompson sampling) deals cards from the themes you know least; Claude Haiku 5.5 phrases claims, writes expert-level bluffs and reads your playing style; a local croupier takes over offline. Winning on an ✦ exhibit revives its fading memory. Casino extras: Konami-code jackpot, roulette 404, Web Audio sounds, chip avatar. Jury guide: [`docs/DEFI-CGI.md`](docs/DEFI-CGI.md).
+16. **Le Bluff du Croupier 2046** (`/croupier`, défi CGI) — an AI croupier makes a claim about an exhibit (date, origin, real vs imagined, a detail): truth or bluff? Bet 1–3 memory chips to state your certainty (no real money). An adaptive Bayesian model (Thompson sampling) deals cards from the themes you know least; a language model (Google Gemini free tier, or Claude Haiku 5.5) phrases claims, writes expert-level bluffs and reads your playing style; a local croupier takes over offline. Winning on an ✦ exhibit revives its fading memory. Casino extras: Konami-code jackpot, roulette 404, Web Audio sounds, chip avatar. Jury guide: [`docs/DEFI-CGI.md`](docs/DEFI-CGI.md).
 
 ## UX/UI
 

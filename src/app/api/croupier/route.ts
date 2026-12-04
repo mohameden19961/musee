@@ -1,5 +1,6 @@
 import { generateText, Output, type LanguageModel } from "ai";
 import { anthropic } from "@ai-sdk/anthropic";
+import { google } from "@ai-sdk/google";
 import { z } from "zod";
 import { ARTIFACTS } from "@/data/artifacts";
 import { getOrigin, ORIGINS } from "@/lib/constants";
@@ -10,7 +11,7 @@ import { localRoundText, type PlayerProfile, type RoundSpec } from "@/lib/croupi
  *
  * The engine (src/lib/croupier/engine.ts) has already decided, in the browser,
  * which exhibit is played, which fact is claimed and whether it is a bluff.
- * This route only asks Claude to:
+ * This route only asks the language model (Gemini or Claude, see pickModel) to:
  *  - phrase the claim like a casino croupier, without changing the stated value;
  *  - for "fact" rounds (expert level), subtly alter one detail when bluffing;
  *  - explain the truth and the clue that could expose the bluff;
@@ -21,14 +22,25 @@ import { localRoundText, type PlayerProfile, type RoundSpec } from "@/lib/croupi
  */
 
 /**
- * Claude Haiku 5.5: fast enough to deal a card in about a second.
- * With ANTHROPIC_API_KEY set, the Anthropic API is called directly; otherwise
- * through the Vercel AI Gateway (OIDC auth on Vercel, AI_GATEWAY_API_KEY elsewhere).
+ * Which language model voices the croupier, first match wins:
+ * 1. GOOGLE_GENERATIVE_AI_API_KEY → Google Gemini (free tier from Google AI Studio);
+ *    GEMINI_MODEL overrides the model id;
+ * 2. ANTHROPIC_API_KEY → Claude Haiku 5.5, Anthropic API;
+ * 3. otherwise → Claude Haiku 5.5 through the Vercel AI Gateway.
+ * Small, fast models: a card must be dealt in about a second.
  */
-const MODEL_NAME = "claude-haiku-5.5";
-const model: LanguageModel = process.env.ANTHROPIC_API_KEY
-  ? anthropic("claude-haiku-5-5")
-  : `anthropic/${MODEL_NAME}`;
+function pickModel(): { model: LanguageModel; name: string } {
+  if (process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
+    const id = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
+    return { model: google(id), name: `Google ${id}` };
+  }
+  if (process.env.ANTHROPIC_API_KEY) {
+    return { model: anthropic("claude-haiku-5-5"), name: "Claude Haiku 5.5" };
+  }
+  return { model: "anthropic/claude-haiku-5.5", name: "Claude Haiku 5.5" };
+}
+
+const { model, name: MODEL_NAME } = pickModel();
 
 const ORIGIN_SLUGS = ORIGINS.map((o) => o.slug) as [string, ...string[]];
 

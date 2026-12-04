@@ -64,6 +64,8 @@ export type RoundText = {
   croupierLine: string;
   /** Who wrote it: Claude through the AI Gateway, or the local rules. */
   source: "ai" | "local";
+  /** Name of the language model, when source is "ai". */
+  model?: string;
 };
 
 export type PlayRecord = {

@@ -80,6 +80,7 @@ async function fetchAiText(
       tell: data.tell,
       croupierLine: data.croupierLine,
       source: "ai",
+      model: typeof data.model === "string" ? data.model.slice(0, 60) : undefined,
     };
   } catch {
     return null;
@@ -264,7 +265,7 @@ export function CroupierClient() {
                     <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-[#B8C0CC]">
                       <Brain className="h-3.5 w-3.5" aria-hidden="true" />
                       {round.text.source === "ai"
-                        ? fr ? "Voix du croupier : IA Claude Haiku 5.5" : "Croupier voice: Claude Haiku 5.5 AI"
+                        ? fr ? `Voix du croupier : IA ${round.text.model ?? ""}` : `Croupier voice: ${round.text.model ?? ""} AI`
                         : fr ? "Voix du croupier : règles locales (hors-ligne)" : "Croupier voice: local rules (offline)"}
                     </p>
                   )}

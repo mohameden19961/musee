@@ -50,7 +50,7 @@ Raccourcis clavier : `V` vrai · `B` bluff · `1` `2` `3` mise · `N` carte suiv
 - **Animations désactivées** si `prefers-reduced-motion` est actif ou si l’option « Réduire les animations » du panneau ♿ est cochée. La roulette navigue alors directement.
 - **Sons désactivés par défaut**, activables avec un bouton `aria-pressed`.
 - La page est **bilingue FR/EN**, compatible avec les réglages ♿ du musée (taille du texte, contraste, lecture facilitée) et propose des zones cliquables d’au moins 44 px.
-- **Transparence :** le croupier indique toujours qui parle (« IA Claude Haiku 5.5 » ou « règles locales »). Le panneau « Ce que le croupier sait de vous » rend le modèle de l’utilisateur visible.
+- **Transparence :** le croupier indique toujours qui parle (« IA Google Gemini » ou « règles locales »). Le panneau « Ce que le croupier sait de vous » rend le modèle de l’utilisateur visible.
 
 ---
 
@@ -67,8 +67,8 @@ L’IA agit à deux niveaux. **La vérité ne dépend jamais du modèle de langa
 
 ### b) Modèle de langage : `src/app/api/croupier/route.ts`
 
-- **Modèle : Claude Haiku 5.5** (Anthropic), appelé avec l’**AI SDK de Vercel** (`generateText` + `Output.object` et un schéma **Zod**). La clé `ANTHROPIC_API_KEY` permet un appel direct. Sinon, l’appel passe par le **Vercel AI Gateway** (authentification OIDC sur Vercel).
-- Le moteur décide d’abord, dans le navigateur, de l’objet, du type d’affirmation, du statut vrai ou bluff et de la valeur affirmée. Claude reçoit les **données du musée lues côté serveur** : le navigateur n’envoie qu’un identifiant d’objet, donc aucun texte libre du visiteur n’entre dans le prompt. Claude :
+- **Modèle : Google Gemini Flash-Lite** (offre gratuite de Google AI Studio), appelé avec l’**AI SDK de Vercel** (`generateText` + `Output.object` et un schéma **Zod**). Le fournisseur est interchangeable sans toucher au jeu : la fonction `pickModel()` accepte aussi Claude Haiku 5.5 (Anthropic) si une clé est fournie.
+- Le moteur décide d’abord, dans le navigateur, de l’objet, du type d’affirmation, du statut vrai ou bluff et de la valeur affirmée. Claude reçoit les **données du musée lues côté serveur** : le navigateur n’envoie qu’un identifiant d’objet, donc aucun texte libre du visiteur n’entre dans le prompt. Le modèle :
   1. reformule l’affirmation avec la voix du croupier, **sans changer la valeur affirmée**. Une garde serveur vérifie que l’année reste celle du moteur ;
   2. au niveau expert, **invente un bluff crédible** en altérant un seul détail de l’innovation ou de l’impact, que seul un modèle de langage sait faire de façon convaincante ;
   3. explique la vérité et l’**indice** à repérer ;
@@ -102,8 +102,8 @@ L’IA agit à deux niveaux. **La vérité ne dépend jamais du modèle de langa
 ```bash
 npm install
 # Optionnel, pour la voix IA du croupier (sinon, croupier local) :
-#   ANTHROPIC_API_KEY=...       → appel direct à l’API Anthropic
-#   ou AI_GATEWAY_API_KEY=...   → via le Vercel AI Gateway (automatique sur Vercel)
+#   cp .env.example .env.local puis renseigner GOOGLE_GENERATIVE_AI_API_KEY
+#   (clé gratuite : https://aistudio.google.com/apikey)
 npm run dev        # http://localhost:3000/croupier
 ```
 
@@ -117,5 +117,5 @@ Contrôles qualité : `npm run lint`, `npx tsc --noEmit`, `npm run build`.
 | `src/lib/croupier/engine.ts` | Règles du jeu (fonctions pures) : distribution, bluffs, mises, jackpot, profil joueur |
 | `src/lib/croupier/state.ts` | Persistance locale (`localStorage`) des jetons et du modèle |
 | `src/lib/croupier/sound.ts` | Sons Web Audio |
-| `src/app/api/croupier/route.ts` | Voix IA (Claude Haiku 5.5), validation Zod, garde de vérité |
+| `src/app/api/croupier/route.ts` | Voix IA (Gemini, ou Claude en option), validation Zod, garde de vérité |
 | `src/components/croupier/*` | Table de jeu, panneau « ce que le croupier sait de vous », avatar, roulette, easter eggs, encart d’accueil |
