@@ -5,6 +5,7 @@ import { MuseumProvider } from "@/components/providers/MuseumProvider";
 import { MobileNavigation } from "@/components/layout/MobileNavigation";
 import { ExperienceEffects } from "@/components/experience/ExperienceEffects";
 import { MuseumGuide } from "@/components/experience/MuseumGuide";
+import { CasinoEasterEggs } from "@/components/croupier/CasinoEasterEggs";
 import { ServiceWorkerRegistration } from "@/components/experience/ServiceWorkerRegistration";
 
 const spaceGrotesk = Space_Grotesk({
@@ -73,6 +74,7 @@ export default function RootLayout({
           </div>
           <MobileNavigation />
           <MuseumGuide />
+          <CasinoEasterEggs />
           <ServiceWorkerRegistration />
         </MuseumProvider>
       </body>

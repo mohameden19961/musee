@@ -7,10 +7,10 @@
  * - Static assets (/_next/static, /images, /icons): cache first (they are versioned or immutable).
  * Bump VERSION to drop every old cache on the next visit.
  */
-const VERSION = "h2046-v2";
+const VERSION = "h2046-v3";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
-const PAGES_TO_PRECACHE = ["/", "/explorer", "/timeline", "/guided-tour", "/atelier", "/offline.html"];
+const PAGES_TO_PRECACHE = ["/", "/explorer", "/timeline", "/guided-tour", "/atelier", "/croupier", "/offline.html"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

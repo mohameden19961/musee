@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/Badge";
 import { ExhibitionCard } from "@/components/museum/ExhibitionCard";
 import { AtelierInvite, DailyExhibit, TimePressesSection } from "@/components/experience/HomeExtras";
+import { CroupierInvite } from "@/components/croupier/CroupierInvite";
 import { useA11yPrefs } from "@/lib/a11y-prefs";
 
 export function HomeClient() {
@@ -116,6 +117,7 @@ export function HomeClient() {
       </section>
 
       <TimePressesSection />
+      <CroupierInvite />
 
       {/* INTRODUCTION — Warm Ivory (#F3F0E8) */}
       <section

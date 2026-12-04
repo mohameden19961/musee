@@ -119,6 +119,13 @@ export function ArtifactDetailsClient({ artifact }: { artifact: Artifact }) {
 
                 <div className="mt-5 flex flex-wrap items-center gap-3">
                   <ReadAloudButton text={spokenLabel} />
+                  <Link
+                    href={`/croupier?objet=${artifact.slug}`}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#D9B66F]/70 px-4 text-[13px] font-semibold text-[#D9B66F] transition-colors hover:bg-[#D9B66F] hover:text-[#101827]"
+                  >
+                    <span aria-hidden="true">🎲</span>
+                    {locale === "fr" ? "Défier le croupier sur cet objet" : "Challenge the croupier on this exhibit"}
+                  </Link>
                 </div>
 
                 {isFictional && (

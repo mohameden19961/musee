@@ -104,6 +104,10 @@ export function Header({ tone = "dark", transparent = false }: HeaderProps) {
       href: "/atelier",
       label: { fr: "Atelier des Nuitudiants", en: "Nuitudiants’ Workshop" },
     },
+    {
+      href: "/croupier",
+      label: { fr: "🎲 Le Bluff du Croupier", en: "🎲 The Croupier’s Bluff" },
+    },
   ];
 
   const isActive = (href: string) => {

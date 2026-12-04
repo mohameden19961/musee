@@ -106,6 +106,16 @@ const INTENTS: { test: RegExp; answer: (l: Locale) => Omit<GuideAnswer, "artifac
     }),
   },
   {
+    test: /\b(casino|croupier|bluff|jetons?|chips?|parier|pari|bet|miser|mise|roulette|jackpot|cartes?|cards?)\b/,
+    answer: (l) => ({
+      text:
+        l === "fr"
+          ? "À la table du Croupier 2046, une IA affirme quelque chose sur un objet du musée : vérité ou bluff ? Misez 1 à 3 jetons de mémoire selon votre certitude (aucun argent réel). Gagner sur un objet ✦ ravive son souvenir."
+          : "At the 2046 Croupier’s table, an AI makes a claim about an exhibit: truth or bluff? Bet 1 to 3 memory chips according to your certainty (no real money). Winning on an ✦ exhibit revives its memory.",
+      links: [{ href: "/croupier", label: l === "fr" ? "S’asseoir à la table" : "Take a seat at the table" }],
+    }),
+  },
+  {
     test: /\b(quiz|jeu|game|passeport|passport|tampon|stamp|score)/,
     answer: (l) => ({
       text:

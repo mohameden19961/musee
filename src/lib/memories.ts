@@ -64,3 +64,8 @@ export function resetMemories() {
   writeStoredValue(REVIVED_KEY, []);
   writeStoredValue(START_KEY, Date.now());
 }
+
+/** Non-reactive read, for event handlers. */
+export function readRevivedMemories(): string[] {
+  return readStoredValue(REVIVED_KEY, parseStringArray);
+}

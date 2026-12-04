@@ -7,6 +7,7 @@ import { useMuseum } from "@/components/providers/MuseumProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/layout/Container";
+import { RouletteButton } from "@/components/croupier/RouletteButton";
 
 export function NotFoundClient() {
   const { locale } = useMuseum();
@@ -41,6 +42,14 @@ export function NotFoundClient() {
             >
               {fr ? "L’inventer à l’atelier" : "Invent it in the workshop"}
             </Link>
+          </div>
+          <p className="mt-10 text-[15px] text-[#DDE3EA]">
+            {fr
+              ? "Ou laissez faire le hasard : la roulette du musée vous emmène vers un objet surprise."
+              : "Or let chance decide: the museum roulette takes you to a surprise exhibit."}
+          </p>
+          <div className="mt-4 flex justify-center">
+            <RouletteButton />
           </div>
         </Container>
       </main>
