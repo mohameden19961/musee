@@ -105,8 +105,8 @@ Le code contient aussi une route `src/app/api/croupier/route.ts` (AI SDK de Verc
 
 ## 5. Lancer le projet
 
-- **Site en ligne :** *(à compléter après le déploiement)*
-- **Code :** dépôt Git, branche `defi-cgi-casino`.
+- **Site en ligne :** https://humanity-2046-beta.vercel.app/croupier (musée complet : https://humanity-2046-beta.vercel.app)
+- **Code :** https://github.com/mohameden19961/musee (branche `main`)
 
 ```bash
 npm install
