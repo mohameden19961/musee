@@ -3,6 +3,7 @@ import { compareTable } from "@/lib/compare";
 import { Logo, MorphLink } from "@/components/brand";
 import { Advisor, MorphDial } from "@/components/home";
 import { Icon } from "@/components/icon";
+import { MUSEUM_URL } from "@/lib/base";
 
 const WIPE: Record<string, string> = { technique: "#0f1113", essentiel: "#3643ba" };
 
@@ -18,8 +19,8 @@ export default function Home() {
         <p className="flex items-center gap-2 font-display text-lg font-black">
           <Logo className="h-8 w-8 text-[#3643ba]" /> Caméléon
         </p>
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- lien vers le site musée (autre zone) */}
-        <a href="/" className="flex items-center gap-2 rounded-full border border-[#e6dfd0] bg-white px-4 py-2 text-sm font-semibold hover:border-[#3643ba]">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- lien vers le site du musée (autre domaine) */}
+        <a href={MUSEUM_URL} className="flex items-center gap-2 rounded-full border border-[#e6dfd0] bg-white px-4 py-2 text-sm font-semibold hover:border-[#3643ba]">
           <Icon name="museum" className="text-[#3643ba]" /> Retour au musée 2046
         </a>
       </header>

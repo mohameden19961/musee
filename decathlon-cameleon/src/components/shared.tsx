@@ -5,6 +5,7 @@ import { Logo, MorphLink } from "./brand";
 import { Icon } from "./icon";
 import { useState } from "react";
 import type { Product } from "@/lib/types";
+import { MUSEUM_URL } from "@/lib/base";
 
 export const euro = (n: number) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
 
@@ -49,8 +50,8 @@ export function TopBar({ product }: { product: Product }) {
             <Logo className="h-7 w-7 text-accent" /> Caméléon
           </Link>
           {/* Lien inter-zones : <a> classique, hors basePath */}
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- lien vers le site musée (autre zone) */}
-          <a href="/" className="hidden items-center gap-1.5 text-sm text-muted hover:text-ink sm:flex">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- lien vers le site du musée (autre domaine) */}
+          <a href={MUSEUM_URL} className="hidden items-center gap-1.5 text-sm text-muted hover:text-ink sm:flex">
             <Icon name="museum" /> Musée 2046
           </a>
         </span>
