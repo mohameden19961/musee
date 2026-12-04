@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/decathlon", destination: `${DECATHLON_ZONE}/decathlon` },
       { source: "/decathlon/:path*", destination: `${DECATHLON_ZONE}/decathlon/:path*` },
+      // CASSE-SITE challenge: a single static page in public/casse-site/
+      { source: "/casse-site", destination: "/casse-site/index.html" },
     ];
   },
   cacheComponents: true,

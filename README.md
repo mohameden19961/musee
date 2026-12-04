@@ -11,6 +11,7 @@
 | Chronologie 2006–2046 | [/timeline](https://humanity-2046-beta.vercel.app/timeline) |
 | Atelier | [/atelier](https://humanity-2046-beta.vercel.app/atelier) |
 | Défi Decathlon (fiche caméléon) | [/decathlon](https://humanity-2046-beta.vercel.app/decathlon) — code dans [`decathlon-cameleon/`](decathlon-cameleon/) (branche `feat/decathlon-cameleon`) |
+| CASSE-SITE (jeu 3D) | [/casse-site](https://humanity-2046-beta.vercel.app/casse-site) — page statique [`public/casse-site/index.html`](public/casse-site/index.html), source [mohameden19961/casse-site](https://github.com/mohameden19961/casse-site) |
 | Code source | [github.com/mohameden19961/musee](https://github.com/mohameden19961/musee) |
 
 **HUMANITY 2046** is an interactive digital museum created for **La Nuit de l’Info 2026 (20th Edition)**. Inspired by a 2026 expedition twenty years into the future, the museum celebrates forty years of human ingenuity from **2006 to 2046**—honoring documented historical achievements (`2006–2026`) while clearly distinguishing imagined future inventions (`2027–2046`) with an explicit **`✦ FUTUR IMAGINÉ`** / **`✦ IMAGINED FUTURE`** label.

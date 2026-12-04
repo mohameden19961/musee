@@ -19,6 +19,7 @@ export function Footer() {
     { href: "/atelier", label: { fr: "Atelier des Nuitudiants", en: "Nuitudiants’ Workshop" } },
     { href: "/about#accessibility", label: { fr: "Accessibilité", en: "Accessibility" } },
     { href: "/decathlon", label: { fr: "Défi Decathlon", en: "Decathlon challenge" } },
+    { href: "/casse-site", label: { fr: "CASSE-SITE", en: "CASSE-SITE" } },
   ];
 
   return (
@@ -42,8 +43,8 @@ export function Footer() {
             className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 md:col-span-7 md:content-start"
           >
             {links.map((link) => {
-              // /decathlon is served by another app (multi-zone): use a plain <a>
-              const ZoneLink = (link.href.startsWith("/decathlon") ? "a" : Link) as typeof Link;
+              // /decathlon (other app) and /casse-site (static page) need a full page load: plain <a>
+              const ZoneLink = (/^\/(decathlon|casse-site)/.test(link.href) ? "a" : Link) as typeof Link;
               return (
                 <ZoneLink
                   key={link.href}

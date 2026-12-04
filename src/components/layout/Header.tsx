@@ -113,6 +113,11 @@ export function Header({ tone = "dark", transparent = false }: HeaderProps) {
       href: "/decathlon",
       label: { fr: "Défi Decathlon : la fiche caméléon", en: "Decathlon challenge: chameleon product page" },
     },
+    {
+      // Static page (public/casse-site/), needs a full page load
+      href: "/casse-site",
+      label: { fr: "💥 CASSE-SITE : le jeu", en: "💥 CASSE-SITE: the game" },
+    },
   ];
 
   const isActive = (href: string) => {
@@ -301,8 +306,8 @@ export function Header({ tone = "dark", transparent = false }: HeaderProps) {
                 <ul className="flex flex-col gap-1">
                   {group.items.map((item) => {
                     const active = pathname === item.href;
-                    // /decathlon is served by another app (multi-zone): use a plain <a>
-                    const ZoneLink = (item.href.startsWith("/decathlon") ? "a" : Link) as typeof Link;
+                    // /decathlon (other app) and /casse-site (static page) need a full page load: plain <a>
+                    const ZoneLink = (/^\/(decathlon|casse-site)/.test(item.href) ? "a" : Link) as typeof Link;
                     return (
                       <li key={item.href}>
                         <ZoneLink
