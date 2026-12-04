@@ -2,7 +2,7 @@
 
 Défi **Decathlon Digital** · Nuit de l'Info 2026 · « Description Produit Caméléon (Smart description) »
 
-- **Démo en ligne :** https://decathlon-cameleon-beta.vercel.app/decathlon
+- **Démo en ligne :** https://humanity-2046-beta.vercel.app/decathlon (intégrée au site du musée)
 - **Code source :** https://github.com/mohameden19961/musee/tree/feat/decathlon-cameleon/decathlon-cameleon (branche `feat/decathlon-cameleon`)
 
 ## Le concept
