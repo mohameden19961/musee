@@ -2,8 +2,8 @@
 
 Défi **Decathlon Digital** · Nuit de l'Info 2026 · « Description Produit Caméléon (Smart description) »
 
-- **Démo en ligne :** https://humanity-2046-beta.vercel.app/decathlon (intégrée au site du musée)
-- **Code source :** https://github.com/mohameden19961/musee/tree/main/decathlon-cameleon
+- **Démo en ligne :** https://decathlon-cameleon-beta.vercel.app/decathlon
+- **Code source :** https://github.com/mohameden19961/musee/tree/feat/decathlon-cameleon/decathlon-cameleon (branche `feat/decathlon-cameleon`)
 
 ## Le concept
 
@@ -59,8 +59,9 @@ npm run dev          # http://localhost:3000/decathlon
 
 ## Déploiement (multi-zone)
 
-L'app est un projet Vercel séparé (`decathlon-cameleon`) avec `basePath: "/decathlon"`.
-Le site du musée (racine du dépôt) la monte via une réécriture dans `next.config.ts` :
+L'app est un projet Vercel séparé (`decathlon-cameleon`) avec `basePath: "/decathlon"`,
+publié sur https://decathlon-cameleon-beta.vercel.app/decathlon.
+Sur cette branche, le site du musée (racine du dépôt) la monte aussi via une réécriture dans `next.config.ts` :
 `/decathlon/*` → `https://decathlon-cameleon-beta.vercel.app/decathlon/*`.
 Les liens du musée vers `/decathlon` sont des `<a>` classiques (navigation inter-zones).
 
